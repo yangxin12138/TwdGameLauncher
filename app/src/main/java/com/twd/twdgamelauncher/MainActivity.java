@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.RequiresApi;
@@ -13,6 +14,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.twd.twdgamelauncher.utils.TimeUpdateManager;
+
 public class MainActivity extends AppCompatActivity {
 
     FrameLayout flLocalGame;
@@ -20,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
     FrameLayout flSetting;
     FrameLayout flFiles;
     FrameLayout flYoutube;
+
+    TextView tv_time;
+    private TimeUpdateManager timeUpdateManager;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,7 +46,13 @@ public class MainActivity extends AppCompatActivity {
         bindFocusBorder(R.id.im_setting, R.id.border_setting);
         bindFocusBorder(R.id.im_files, R.id.border_files);
         bindFocusBorder(R.id.im_youtube, R.id.border_youtube);
+
+        tv_time = findViewById(R.id.tv_time);
+        timeUpdateManager = new TimeUpdateManager(tv_time);
+        timeUpdateManager.startTimeUpdate();
         flLocalGame.requestFocus();
+
+
 
     }
     private void bindFocusBorder(int imageViewId, int borderViewId) {
@@ -51,5 +63,13 @@ public class MainActivity extends AppCompatActivity {
             // 焦点变化时切换边框显示/隐藏
             borderView.setVisibility(hasFocus ? View.VISIBLE : View.INVISIBLE);
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (timeUpdateManager != null) {
+            timeUpdateManager.stopTimeUpdate();
+        }
     }
 }
