@@ -93,6 +93,7 @@
             android:layout_height="210dp"
             android:layout_marginStart="10dp"
             android:layout_marginTop="30dp"
+            android:clickable="true"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -122,6 +123,7 @@
             android:layout_height="210dp"
             android:layout_marginStart="30dp"
             android:layout_marginTop="30dp"
+            android:clickable="true"
             app:layout_constraintStart_toEndOf="@+id/fl_localgame"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -150,6 +152,9 @@
             android:layout_height="210dp"
             android:layout_marginStart="10dp"
             android:layout_marginTop="30dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/fl_localgame">
 
@@ -178,6 +183,7 @@
             android:layout_height="210dp"
             android:layout_marginStart="30dp"
             android:layout_marginTop="30dp"
+            android:clickable="true"
             app:layout_constraintStart_toEndOf="@+id/fl_setting"
             app:layout_constraintTop_toBottomOf="@+id/fl_localgame">
 
@@ -206,6 +212,7 @@
             android:layout_height="210dp"
             android:layout_marginStart="30dp"
             android:layout_marginTop="30dp"
+            android:clickable="true"
             app:layout_constraintStart_toEndOf="@+id/fl_files"
             app:layout_constraintTop_toBottomOf="@+id/fl_localgame">
 
