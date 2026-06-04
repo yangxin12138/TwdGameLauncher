@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">Jeu</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">Fichiers</string>
+    <string name="index_settings">Paramètres</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">Retour</string>
+
+</resources>

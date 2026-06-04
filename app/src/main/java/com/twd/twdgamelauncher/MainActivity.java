@@ -2,9 +2,15 @@ package com.twd.twdgamelauncher;
 
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
@@ -23,6 +29,14 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.twd.twdgamelauncher.utils.SystemStatusManager;
 import com.twd.twdgamelauncher.utils.TimeUpdateManager;
+import com.twd.twdgamelauncher.utils.Utils;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -36,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageView ivSdCard, ivWifi, ivBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
-    private TimeUpdateManager timeUpdateManager;
+    private Handler timerHandler = new Handler();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,7 +69,6 @@ public class MainActivity extends AppCompatActivity {
         im_files = findViewById(R.id.im_files);
         im_settings = findViewById(R.id.im_settings);
 
-
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
         setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
@@ -63,26 +76,12 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
 
         tv_time = findViewById(R.id.tv_time);
-        timeUpdateManager = new TimeUpdateManager(tv_time);
-        timeUpdateManager.startTimeUpdate();
         ll_game.requestFocus();
-
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
         ivBattery = findViewById(R.id.im_battery);
-
-        statusManager = new SystemStatusManager(
-                this,
-                ivSdCard,
-                ivWifi,
-                ivBattery,
-                R.drawable.ic_sdcard,          // SD卡存在图标
-                R.drawable.ic_wifi,            // WiFi已连接图标
-                R.drawable.ic_battery_full,    // 满电图标 (≥80%)
-                R.drawable.ic_battery_more,     // 3/4电图标 (60-79%)
-                R.drawable.ic_battery_half,    // 一半电图标 (20-59%)
-                R.drawable.ic_battery_less      // 1/4电图标 (<20%)
-        );
+        updateTimeRunnable.run();
+        statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard);
         statusManager.registerStatusBroadcasts();
         statusManager.updateAllStatus();
     }
@@ -107,9 +106,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (timeUpdateManager != null) {
-            timeUpdateManager.stopTimeUpdate();
-        }
+        timerHandler.removeCallbacks(updateTimeRunnable);
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
             statusManager.release();
@@ -118,14 +115,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (timeUpdateManager != null) {
-            timeUpdateManager.stopTimeUpdate();
-        }
     }
     @Override
     protected void onResume() {
         super.onResume();
-        if (timeUpdateManager != null) timeUpdateManager.startTimeUpdate();
     }
 
     @Override
@@ -161,5 +154,75 @@ public class MainActivity extends AppCompatActivity {
                 iv.setImageResource(normalRes);
             }
         });
+    }
+
+    private Runnable updateTimeRunnable = new Runnable() {
+        @Override
+        public void run() {
+            ConnectivityManager connectivityManager =(ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkInfo networkInfo = connectivityManager.getActiveNetworkInfo();
+            if (networkInfo != null && networkInfo.isConnected()){
+                ivWifi.setVisibility(View.VISIBLE);
+                ivWifi.setImageResource(R.drawable.ic_wifi);
+            }else {
+                ivWifi.setVisibility(View.GONE);
+            }
+            getSystemTime();
+            updateBatteryStatus();
+            timerHandler.postDelayed(this, 1000);
+        }
+    };
+
+    private void getSystemTime(){
+        //获取当前时间和日期
+        Calendar calendar = Calendar.getInstance();
+        Date currentDate = calendar.getTime();
+
+
+        //设置日期的格式
+        TimeZone timeZone = calendar.getTimeZone();
+        DateFormat dateFormat;
+        if ("Asia/Shanghai".equals(timeZone.getID())){
+            dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+        }else {
+            dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        }
+        String formatterDate = dateFormat.format(currentDate);
+
+        String dayOfWeek = new SimpleDateFormat("EEEE", Locale.getDefault()).format(currentDate);
+        formatterDate = dayOfWeek+"\n"+formatterDate;
+
+        String timeFormatString = Utils.getTimeFormat(this);
+        //设置时间的格式
+        DateFormat timeFormat = new SimpleDateFormat(timeFormatString);
+        String formatterTime = timeFormat.format(currentDate);
+
+        tv_time.setText(formatterTime);
+    }
+    private int getBatteryLevel() {
+        Intent batteryIntent = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (batteryIntent == null) return 0;
+
+        int level = batteryIntent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0);
+        int scale = batteryIntent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+        return (level * 100) / scale;
+    }
+    private void updateBatteryStatus() {
+        if (ivBattery == null) return;
+
+        int batteryLevel = getBatteryLevel();
+        Log.i(TAG, "电池电量：" + batteryLevel + "%");
+
+        if (batteryLevel >= 80) {
+            ivBattery.setImageResource(R.drawable.ic_battery_full);
+        } else if (batteryLevel >= 60) {
+            ivBattery.setImageResource(R.drawable.ic_battery_more);
+        } else if (batteryLevel >= 20) {
+            ivBattery.setImageResource(R.drawable.ic_battery_half);
+        } else {
+            ivBattery.setImageResource(R.drawable.ic_battery_less);
+        }
+        // 电池图标始终显示
+        ivBattery.setVisibility(ImageView.VISIBLE);
     }
 }

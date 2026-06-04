@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">게임</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">파일</string>
+    <string name="index_settings">설정</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">뒤로</string>
+
+</resources>

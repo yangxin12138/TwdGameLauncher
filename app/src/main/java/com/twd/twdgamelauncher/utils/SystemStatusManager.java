@@ -21,33 +21,18 @@ public class SystemStatusManager {
 
     private Context mContext;
     private ImageView ivSdCard;
-    private ImageView ivWifi;
     private ImageView ivBattery;
 
     private int icSdCard;          // SD卡存在图标
-    private int icWifiConnected;   // WiFi已连接图标
-    private int icBatteryFull;     // 电池满电 (≥80%)
-    private int icBatteryThreeQuarter; // 电池3/4电 (60%-79%)
-    private int icBatteryHalf;     // 电池一半电 (20%-59%)
-    private int icBatteryQuarter;  // 电池1/4电 (<20%)
 
     // 广播接收器：监听SD卡、WiFi、电池状态变化
     private BroadcastReceiver mStatusReceiver;
 
-    public SystemStatusManager(Context context, ImageView ivSdCard, ImageView ivWifi, ImageView ivBattery,
-                               int icSdCard, int icWifiConnected,
-                               int icBatteryFull, int icBatteryThreeQuarter,
-                               int icBatteryHalf, int icBatteryQuarter) {
+    public SystemStatusManager(Context context, ImageView ivSdCard,
+                               int icSdCard) {
         this.mContext = context.getApplicationContext();
         this.ivSdCard = ivSdCard;
-        this.ivWifi = ivWifi;
-        this.ivBattery = ivBattery;
         this.icSdCard = icSdCard;
-        this.icWifiConnected = icWifiConnected;
-        this.icBatteryFull = icBatteryFull;
-        this.icBatteryThreeQuarter = icBatteryThreeQuarter;
-        this.icBatteryHalf = icBatteryHalf;
-        this.icBatteryQuarter = icBatteryQuarter;
     }
 
     /*
@@ -74,16 +59,6 @@ public class SystemStatusManager {
                     case Intent.ACTION_MEDIA_REMOVED:
                         Log.i(TAG, "收到SD卡状态变化广播：" + action);
                         updateSdCardStatus();
-                        break;
-                    // WiFi网络状态变化
-                    case ConnectivityManager.CONNECTIVITY_ACTION:
-                        Log.i(TAG, "收到WiFi状态变化广播");
-                        updateWifiStatus();
-                        break;
-                    // 电池状态变化（电量/充电状态）
-                    case Intent.ACTION_BATTERY_CHANGED:
-                        Log.i(TAG, "收到电池状态变化广播");
-                        updateBatteryStatus();
                         break;
                 }
             }
@@ -126,8 +101,6 @@ public class SystemStatusManager {
 
     public void updateAllStatus() {
         updateSdCardStatus();
-        updateWifiStatus();
-        updateBatteryStatus();
     }
 
     private void updateSdCardStatus() {
@@ -144,38 +117,6 @@ public class SystemStatusManager {
         }
     }
 
-    private void updateWifiStatus() {
-        if (ivWifi == null) return;
-
-        boolean isWifiConnected = isWifiAvailable();
-        Log.i(TAG, "WiFi状态：" + (isWifiConnected ? "已连接" : "未连接"));
-
-        if (isWifiConnected) {
-            ivWifi.setImageResource(icWifiConnected);
-            ivWifi.setVisibility(ImageView.VISIBLE);
-        } else {
-            ivWifi.setVisibility(ImageView.GONE);
-        }
-    }
-
-    private void updateBatteryStatus() {
-        if (ivBattery == null) return;
-
-        int batteryLevel = getBatteryLevel();
-        Log.i(TAG, "电池电量：" + batteryLevel + "%");
-
-        if (batteryLevel >= 80) {
-            ivBattery.setImageResource(icBatteryFull);
-        } else if (batteryLevel >= 60) {
-            ivBattery.setImageResource(icBatteryThreeQuarter);
-        } else if (batteryLevel >= 20) {
-            ivBattery.setImageResource(icBatteryHalf);
-        } else {
-            ivBattery.setImageResource(icBatteryQuarter);
-        }
-        // 电池图标始终显示
-        ivBattery.setVisibility(ImageView.VISIBLE);
-    }
 
     private boolean isSdCardMounted() {
         List<File> externalVolumes = getExternalStorageVolumes();
@@ -264,16 +205,6 @@ public class SystemStatusManager {
 
         return volumes;
     }
-    private boolean isWifiAvailable() {
-        ConnectivityManager cm = (ConnectivityManager) mContext.getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (cm == null) return false;
-
-        NetworkInfo networkInfo = cm.getActiveNetworkInfo();
-        // 精准判断：是WiFi且已连接
-        return networkInfo != null
-                && networkInfo.getType() == ConnectivityManager.TYPE_WIFI
-                && networkInfo.isConnected();
-    }
 
     private int getBatteryLevel() {
         Intent batteryIntent = mContext.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
@@ -287,7 +218,6 @@ public class SystemStatusManager {
     public void release() {
         mContext = null;
         ivSdCard = null;
-        ivWifi = null;
         ivBattery = null;
     }
 
