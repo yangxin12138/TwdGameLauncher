@@ -1,5 +1,6 @@
 package com.twd.twdgamelauncher;
 
+import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Build;
@@ -9,6 +10,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,11 +27,12 @@ import com.twd.twdgamelauncher.utils.TimeUpdateManager;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
-    FrameLayout flLocalGame;
-    FrameLayout flOnlineGame;
-    FrameLayout flSetting;
-    FrameLayout flFiles;
-    FrameLayout flYoutube;
+    LinearLayout ll_game;
+    LinearLayout ll_youtube;
+    LinearLayout ll_files;
+    LinearLayout ll_settings;
+
+    private ImageView im_game, im_youtube, im_files, im_settings;
     private ImageView ivSdCard, ivWifi, ivBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
@@ -43,22 +46,26 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        flLocalGame = findViewById(R.id.fl_localgame);
-        flOnlineGame = findViewById(R.id.fl_onlinegame);
-        flSetting = findViewById(R.id.fl_setting);
-        flFiles = findViewById(R.id.fl_files);
-        flYoutube = findViewById(R.id.fl_youtube);
+        ll_game = findViewById(R.id.ll_game);
+        ll_youtube = findViewById(R.id.ll_youtube);
+        ll_files = findViewById(R.id.ll_files);
+        ll_settings = findViewById(R.id.ll_settings);
+        im_game = findViewById(R.id.im_game);
+        im_youtube = findViewById(R.id.im_youtube);
+        im_files = findViewById(R.id.im_files);
+        im_settings = findViewById(R.id.im_settings);
 
-        bindFocusBorder(R.id.im_localgame, R.id.border_localgame);
-        bindFocusBorder(R.id.im_onlinegame, R.id.border_onlinegame);
-        bindFocusBorder(R.id.im_setting, R.id.border_setting);
-        bindFocusBorder(R.id.im_files, R.id.border_files);
-        bindFocusBorder(R.id.im_youtube, R.id.border_youtube);
+
+        // 统一绑定焦点监听
+        setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
+        setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
+        setFocusListener(ll_files, im_files, R.drawable.file_normal, R.drawable.file_focus);
+        setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
 
         tv_time = findViewById(R.id.tv_time);
         timeUpdateManager = new TimeUpdateManager(tv_time);
         timeUpdateManager.startTimeUpdate();
-        flLocalGame.requestFocus();
+        ll_game.requestFocus();
 
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
@@ -91,14 +98,10 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "应用不存在" , Toast.LENGTH_LONG).show();
         }
     }
-    private void bindFocusBorder(int imageViewId, int borderViewId) {
-        ImageView imageView = findViewById(imageViewId);
-        View borderView = findViewById(borderViewId);
 
-        imageView.setOnFocusChangeListener((v, hasFocus) -> {
-            // 焦点变化时切换边框显示/隐藏
-            borderView.setVisibility(hasFocus ? View.VISIBLE : View.INVISIBLE);
-        });
+    @SuppressLint("MissingSuperCall")
+    @Override
+    public void onBackPressed() {
     }
 
     @Override
@@ -122,7 +125,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        initView();
+        if (timeUpdateManager != null) timeUpdateManager.startTimeUpdate();
     }
 
     @Override
@@ -130,23 +133,33 @@ public class MainActivity extends AppCompatActivity {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (flSetting.hasFocus()) {
-                    openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.settings.SettingActivity");
+                if (ll_settings.hasFocus()) {
+                    openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
                     return true; // 设置
-                } else if (flLocalGame.hasFocus()) {
+                } else if (ll_game.hasFocus()) {
                     openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
                     return true; // 本地游戏
-                } else if (flOnlineGame.hasFocus()) {
-                    openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.handpad.HandpadActivity");
-                    return true; // 联机游戏
-                } else if (flYoutube.hasFocus()) {
+                } else if (ll_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                } else if (flFiles.hasFocus()) {
+                }else if (ll_files.hasFocus()) {
                     openApp("com.vsoontech.mos.filemanager","com.vsoontech.filemanager.business.index.IndexAty");
                     return true; // 文件管理
                 }
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+
+    private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
+        layout.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus){
+                layout.animate().scaleX(1.1f).scaleY(1.1f).setDuration(180).start();
+                iv.setImageResource(focusRes);
+            }else{
+                layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
+                iv.setImageResource(normalRes);
+            }
+        });
     }
 }

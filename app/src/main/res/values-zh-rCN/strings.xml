@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">游戏</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">文件管理</string>
+    <string name="index_settings">设置</string>
+    <string name="bt_ok">确认</string>
+    <string name="bt_back">返回</string>
+
+</resources>
