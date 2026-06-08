@@ -38,15 +38,15 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements View.OnFocusChangeListener {
 
     private static final String TAG = "MainActivity";
-    LinearLayout ll_game;
-    LinearLayout ll_youtube;
-    LinearLayout ll_files;
-    LinearLayout ll_settings;
+    FrameLayout fl_game;
+    FrameLayout fl_youtube;
+    FrameLayout fl_files;
+    FrameLayout fl_settings;
 
-    private ImageView im_game, im_youtube, im_files, im_settings;
+    private FrameLayout fl_border_game, fl_border_youtube, fl_border_files, fl_border_settings;
     private ImageView ivSdCard, ivWifi, ivBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
@@ -60,23 +60,25 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        ll_game = findViewById(R.id.ll_game);
-        ll_youtube = findViewById(R.id.ll_youtube);
-        ll_files = findViewById(R.id.ll_files);
-        ll_settings = findViewById(R.id.ll_settings);
-        im_game = findViewById(R.id.im_game);
-        im_youtube = findViewById(R.id.im_youtube);
-        im_files = findViewById(R.id.im_files);
-        im_settings = findViewById(R.id.im_settings);
+        fl_game = findViewById(R.id.fl_game);
+        fl_youtube = findViewById(R.id.fl_youtube);
+        fl_files = findViewById(R.id.fl_files);
+        fl_settings = findViewById(R.id.fl_settings);
+
+        fl_border_game = findViewById(R.id.fl_border_game);
+        fl_border_youtube = findViewById(R.id.fl_border_youtube);
+        fl_border_files = findViewById(R.id.fl_border_files);
+        fl_border_settings = findViewById(R.id.fl_border_settings);
+
 
         // 统一绑定焦点监听
-        setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
-        setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
-        setFocusListener(ll_files, im_files, R.drawable.file_normal, R.drawable.file_focus);
-        setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        fl_game.setFocusableInTouchMode(true); fl_game.setOnFocusChangeListener(this::onFocusChange);
+        fl_youtube.setFocusableInTouchMode(true); fl_youtube.setOnFocusChangeListener(this::onFocusChange);
+        fl_files.setFocusableInTouchMode(true); fl_files.setOnFocusChangeListener(this::onFocusChange);
+        fl_settings.setFocusableInTouchMode(true); fl_settings.setOnFocusChangeListener(this::onFocusChange);
 
         tv_time = findViewById(R.id.tv_time);
-        ll_game.requestFocus();
+        fl_game.requestFocus();
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
         ivBattery = findViewById(R.id.im_battery);
@@ -125,17 +127,16 @@ public class MainActivity extends AppCompatActivity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
-                Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (ll_settings.hasFocus()) {
+                if (fl_settings.hasFocus()) {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
                     return true; // 设置
-                } else if (ll_game.hasFocus()) {
+                } else if (fl_game.hasFocus()) {
                     openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
                     return true; // 本地游戏
-                } else if (ll_youtube.hasFocus()) {
+                } else if (fl_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                }else if (ll_files.hasFocus()) {
+                }else if (fl_files.hasFocus()) {
                     openApp("com.vsoontech.mos.filemanager","com.vsoontech.filemanager.business.index.IndexAty");
                     return true; // 文件管理
                 }
@@ -143,18 +144,6 @@ public class MainActivity extends AppCompatActivity {
         return super.onKeyDown(keyCode, event);
     }
 
-
-    private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
-        layout.setOnFocusChangeListener((v, hasFocus) -> {
-            if (hasFocus){
-                layout.animate().scaleX(1.1f).scaleY(1.1f).setDuration(180).start();
-                iv.setImageResource(focusRes);
-            }else{
-                layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
-                iv.setImageResource(normalRes);
-            }
-        });
-    }
 
     private Runnable updateTimeRunnable = new Runnable() {
         @Override
@@ -224,5 +213,35 @@ public class MainActivity extends AppCompatActivity {
         }
         // 电池图标始终显示
         ivBattery.setVisibility(ImageView.VISIBLE);
+    }
+
+    @Override
+    public void onFocusChange(View view, boolean hasFocus) {
+        if (hasFocus){
+            view.bringToFront();
+            view.animate().scaleX(1.2f).scaleY(1.2f).setDuration(100).start();
+
+            if (view.getId() == R.id.fl_game){
+                fl_border_game.setBackgroundResource(R.drawable.border_white);
+            } else if (view.getId() == R.id.fl_youtube) {
+                fl_border_youtube.setBackgroundResource(R.drawable.border_white);
+            } else if (view.getId() == R.id.fl_files) {
+                fl_border_files.setBackgroundResource(R.drawable.border_white);
+            }else if (view.getId() == R.id.fl_settings) {
+                fl_border_settings.setBackgroundResource(R.drawable.border_white);
+            }
+        }else {
+            view.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
+            if (view.getId() == R.id.fl_game){
+                fl_border_game.setBackground(null);
+            } else if (view.getId() == R.id.fl_youtube) {
+                fl_border_youtube.setBackground(null);
+            } else if (view.getId() == R.id.fl_files) {
+                fl_border_files.setBackground(null);
+            }else if (view.getId() == R.id.fl_settings) {
+                fl_border_settings.setBackground(null);
+            }
+
+        }
     }
 }
