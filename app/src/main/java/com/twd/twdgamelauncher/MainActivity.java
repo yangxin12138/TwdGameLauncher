@@ -147,7 +147,7 @@ public class MainActivity extends AppCompatActivity {
     private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
-                layout.animate().scaleX(1.1f).scaleY(1.1f).setDuration(180).start();
+                layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
                 iv.setImageResource(focusRes);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
