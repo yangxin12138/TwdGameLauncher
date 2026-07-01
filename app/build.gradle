@@ -11,7 +11,7 @@ android {
         minSdk 22
         targetSdk 34
         versionCode 1
-        versionName "2.1"
+        versionName "2.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -27,7 +27,7 @@ android {
             applicationVariants.all { variant ->
                 variant.outputs.all {
                     def buildTypeName = variant.buildType.name
-                    outputFileName = "${rootProject.name}_${buildTypeName}_v${variant.versionName}.apk"
+                    outputFileName = "${rootProject.name}_${buildTypeName}_cube_v${variant.versionName}.apk"
                 }
             }
         }

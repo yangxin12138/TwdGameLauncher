@@ -11,6 +11,7 @@ import android.os.Environment;
 import android.os.StatFs;
 import android.util.Log;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -21,18 +22,23 @@ public class SystemStatusManager {
 
     private Context mContext;
     private ImageView ivSdCard;
-    private ImageView ivBattery;
+    private ImageView ivCharging;
 
     private int icSdCard;          // SD卡存在图标
+    private int icCharging;          // 正在充电图标
+    private TextView tvBattery;
 
     // 广播接收器：监听SD卡、WiFi、电池状态变化
     private BroadcastReceiver mStatusReceiver;
 
-    public SystemStatusManager(Context context, ImageView ivSdCard,
-                               int icSdCard) {
+    public SystemStatusManager(Context context, ImageView ivSdCard, int icSdCard,
+                               ImageView ivCharging,int icCharging,TextView tvBattery) {
         this.mContext = context.getApplicationContext();
         this.ivSdCard = ivSdCard;
         this.icSdCard = icSdCard;
+        this.ivCharging = ivCharging;
+        this.icCharging = icCharging;
+        this.tvBattery = tvBattery;
     }
 
     /*
@@ -59,6 +65,9 @@ public class SystemStatusManager {
                     case Intent.ACTION_MEDIA_REMOVED:
                         Log.i(TAG, "收到SD卡状态变化广播：" + action);
                         updateSdCardStatus();
+                        break;
+                    case Intent.ACTION_BATTERY_CHANGED:
+                        updateChargingStatus(intent);
                         break;
                 }
             }
@@ -101,6 +110,11 @@ public class SystemStatusManager {
 
     public void updateAllStatus() {
         updateSdCardStatus();
+        Intent batteryIntent = mContext.registerReceiver(null,
+                new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        if (batteryIntent != null) {
+            updateChargingStatus(batteryIntent);  // 这个方法会更新 ivCharging 和 tvBattery
+        }
     }
 
     private void updateSdCardStatus() {
@@ -206,22 +220,6 @@ public class SystemStatusManager {
         return volumes;
     }
 
-    private int getBatteryLevel() {
-        Intent batteryIntent = mContext.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        if (batteryIntent == null) return 0;
-
-        int level = batteryIntent.getIntExtra(BatteryManager.EXTRA_LEVEL, 0);
-        int scale = batteryIntent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
-        return (level * 100) / scale;
-    }
-
-    public void release() {
-        mContext = null;
-        ivSdCard = null;
-        ivBattery = null;
-    }
-
-
     /**
      * 判断某个存储路径是否是可移除的TF卡
      */
@@ -252,5 +250,68 @@ public class SystemStatusManager {
         } else {
             return String.format("%.2f GB", (double) bytes / (1024 * 1024 * 1024));
         }
+    }
+
+    /**
+     * 更新充电图标UI
+     * @param batteryIntent 电池广播Intent，null则主动查询当前电池状态
+     */
+    private void updateChargingStatus(Intent batteryIntent) {
+        Intent batteryStatus;
+        if (batteryIntent != null) {
+            batteryStatus = batteryIntent;
+        } else {
+            batteryStatus = mContext.registerReceiver(null,
+                    new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (batteryStatus == null) return;
+        }
+
+        boolean charging = isDeviceCharging(batteryStatus);
+        Log.i(TAG, "充电状态：" + (charging ? "正在充电" : "未充电"));
+
+        if (ivCharging != null) {
+            if (charging) {
+                ivCharging.setImageResource(icCharging);
+                ivCharging.setVisibility(ImageView.VISIBLE);
+            } else {
+                ivCharging.setVisibility(ImageView.GONE);
+            }
+        }
+
+        if (tvBattery != null) {
+            int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, 0);
+            int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+            int batteryPercent = level * 100 / scale;
+            tvBattery.setText(batteryPercent + "%");
+            Log.i(TAG, "当前电量：" + batteryPercent + "%");
+        }
+    }
+
+    /**
+     * 判断设备是否正在充电（交流/USB充电都算）
+     * @param intent BATTERY_CHANGED广播intent，传null则主动查询系统电池服务
+     * @return true=充电中
+     */
+    public boolean isDeviceCharging(Intent intent) {
+        Intent batteryStatus;
+        if (intent != null) {
+            batteryStatus = intent;
+        } else {
+            // 主动获取当前电池状态
+            batteryStatus = mContext.registerReceiver(null,
+                    new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (batteryStatus == null) {
+                return false;
+            }
+        }
+
+        // 获取充电类型
+        int chargePlug = batteryStatus.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1);
+        // USB充电 / AC交流电充电 / 无线充电 都判定为充电中
+        boolean usbCharge = chargePlug == BatteryManager.BATTERY_PLUGGED_USB;
+        boolean acCharge = chargePlug == BatteryManager.BATTERY_PLUGGED_AC;
+        boolean wirelessCharge = chargePlug == BatteryManager.BATTERY_PLUGGED_WIRELESS;
+
+        return usbCharge || acCharge || wirelessCharge;
     }
 }
