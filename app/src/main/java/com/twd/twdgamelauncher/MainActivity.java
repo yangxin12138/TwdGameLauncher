@@ -47,7 +47,8 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_settings;
 
     private ImageView im_game, im_youtube, im_files, im_settings;
-    private ImageView ivSdCard, ivWifi, ivBattery;
+    private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
+    private TextView tvBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
     private Handler timerHandler = new Handler();
@@ -80,8 +81,10 @@ public class MainActivity extends AppCompatActivity {
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
         ivBattery = findViewById(R.id.im_battery);
+        ivCharging = findViewById(R.id.im_charging);
+        tvBattery = findViewById(R.id.tv_battery);
         updateTimeRunnable.run();
-        statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard);
+        statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard,ivCharging,R.drawable.ic_charging,tvBattery);
         statusManager.registerStatusBroadcasts();
         statusManager.updateAllStatus();
     }
@@ -109,7 +112,6 @@ public class MainActivity extends AppCompatActivity {
         timerHandler.removeCallbacks(updateTimeRunnable);
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
-            statusManager.release();
         }
     }
     @Override
@@ -169,6 +171,9 @@ public class MainActivity extends AppCompatActivity {
             }
             getSystemTime();
             updateBatteryStatus();
+            if (statusManager != null) {
+                statusManager.updateAllStatus();
+            }
             timerHandler.postDelayed(this, 1000);
         }
     };
