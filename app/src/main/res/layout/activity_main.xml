@@ -70,6 +70,22 @@
                 android:layout_gravity="center_vertical"
                 android:src="@drawable/ic_battery_full"
                 android:layout_marginStart="15dp"/>
+            <TextView
+                android:id="@+id/tv_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="%59"
+                android:textSize="@dimen/battery_num_size"
+                android:textColor="@color/white"
+                android:layout_marginStart="15dp"/>
+            <ImageView
+                android:id="@+id/im_charging"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_charging"
+                android:layout_marginStart="15dp"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
