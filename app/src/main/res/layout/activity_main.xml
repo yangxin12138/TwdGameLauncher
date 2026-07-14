@@ -104,15 +104,15 @@
 
         <LinearLayout
             android:id="@+id/ll_game"
-            android:layout_width="230dp"
-            android:layout_height="210dp"
-            android:layout_marginStart="120dp"
-            android:layout_marginTop="50dp"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
             android:nextFocusRight="@id/ll_youtube"
-            android:nextFocusDown="@id/ll_files"
+            android:nextFocusDown="@id/ll_music"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -139,15 +139,16 @@
 
         <LinearLayout
             android:id="@+id/ll_youtube"
-            android:layout_width="230dp"
-            android:layout_height="210dp"
-            android:layout_marginStart="90dp"
-            android:layout_marginTop="50dp"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
             android:nextFocusLeft="@id/ll_game"
-            android:nextFocusDown="@id/ll_settings"
+            android:nextFocusRight="@id/ll_settings"
+            android:nextFocusDown="@id/ll_image"
             app:layout_constraintStart_toEndOf="@+id/ll_game"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -172,54 +173,20 @@
                 android:textSize="26sp" />
         </LinearLayout>
 
-
-        <LinearLayout
-            android:id="@+id/ll_files"
-            android:layout_width="230dp"
-            android:layout_height="210dp"
-            android:layout_marginStart="120dp"
-            android:layout_marginTop="30dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="vertical"
-            android:nextFocusUp="@id/ll_game"
-            android:nextFocusRight="@id/ll_settings"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/ll_game">
-
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_files"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/file_normal" />
-
-            <TextView
-                android:id="@+id/tv_files"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_gravity="center_horizontal"
-                android:gravity="bottom"
-                android:text="@string/index_file"
-                android:textColor="#fff"
-                android:textSize="26sp" />
-        </LinearLayout>
         <LinearLayout
             android:id="@+id/ll_settings"
-            android:layout_width="230dp"
-            android:layout_height="210dp"
-            android:layout_marginStart="90dp"
-            android:layout_marginTop="30dp"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
             android:clickable="true"
             android:focusable="true"
             android:orientation="vertical"
-            android:nextFocusUp="@id/ll_youtube"
-            android:nextFocusLeft="@id/ll_files"
-            app:layout_constraintStart_toEndOf="@+id/ll_files"
-            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusDown="@id/ll_video"
+            android:nextFocusRight="@id/ll_music"
+            app:layout_constraintStart_toEndOf="@+id/ll_youtube"
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:duplicateParentState="true"
@@ -242,6 +209,114 @@
                 android:textSize="26sp" />
         </LinearLayout>
 
+
+        <LinearLayout
+            android:id="@+id/ll_music"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_game"
+            android:nextFocusLeft="@id/ll_settings"
+            android:nextFocusRight="@id/ll_image"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_music"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/music_normal" />
+
+            <TextView
+                android:id="@+id/tv_music"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:text="@string/index_music"
+                android:textColor="#fff"
+                android:textSize="26sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_image"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_youtube"
+            android:nextFocusLeft="@id/ll_music"
+            android:nextFocusRight="@id/ll_video"
+            app:layout_constraintStart_toEndOf="@+id/ll_music"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_image"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/image_normal" />
+
+            <TextView
+                android:id="@+id/tv_image"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:text="@string/index_image"
+                android:textColor="#fff"
+                android:textSize="26sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_video"
+            android:layout_width="200dp"
+            android:layout_height="180dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="60dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_settings"
+            android:nextFocusLeft="@id/ll_image"
+            app:layout_constraintStart_toEndOf="@+id/ll_image"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_video"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/video_normal" />
+
+            <TextView
+                android:id="@+id/tv_video"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:text="@string/index_video"
+                android:textColor="#fff"
+                android:textSize="26sp" />
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -249,7 +324,7 @@
             android:gravity="end|center_vertical"
             app:layout_constraintStart_toStartOf="parent"
             android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@+id/ll_settings">
+            app:layout_constraintTop_toBottomOf="@+id/ll_music">
 
             <ImageView
                 android:layout_width="40dp"

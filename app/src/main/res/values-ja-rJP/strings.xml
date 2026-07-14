@@ -6,5 +6,8 @@
     <string name="index_settings">設定</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">バック</string>
+    <string name="index_music">音楽</string>
+    <string name="index_image">画像</string>
+    <string name="index_video">動画</string>
 
 </resources>
