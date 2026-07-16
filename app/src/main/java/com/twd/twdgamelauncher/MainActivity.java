@@ -47,8 +47,9 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_video;
     LinearLayout ll_image;
     LinearLayout ll_settings;
+    LinearLayout ll_tiktok;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_files;
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -69,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         ll_video = findViewById(R.id.ll_video);
         ll_image = findViewById(R.id.ll_image);
         ll_settings = findViewById(R.id.ll_settings);
+        ll_tiktok = findViewById(R.id.ll_tiktok);
 
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
@@ -76,6 +78,7 @@ public class MainActivity extends AppCompatActivity {
         im_youtube = findViewById(R.id.im_youtube);
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
+        im_tiktok = findViewById(R.id.im_tiktok);
 
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
@@ -84,6 +87,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_video, im_video, R.drawable.video_normal, R.drawable.video_focus);
         setFocusListener(ll_image, im_image, R.drawable.image_normal, R.drawable.image_focus);
         setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_tiktok, im_tiktok, R.drawable.tiktok_normal, R.drawable.tiktok_focus);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -107,6 +111,14 @@ public class MainActivity extends AppCompatActivity {
         } catch (Exception e) {
             Log.e(TAG, "启动SettingActivity失败", e);
             Toast.makeText(this, "应用不存在" , Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openTikTok() {
+        Intent intent = getPackageManager().getLaunchIntentForPackage("com.moon.cloudchrome");
+        if (intent != null) {
+            intent.putExtra("appId", "00001");
+            startActivity(intent);
         }
     }
 
@@ -159,6 +171,9 @@ public class MainActivity extends AppCompatActivity {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
+                } else if (ll_tiktok.hasFocus()) {
+                    openTikTok();
+                    return true; // tiktok
                 }
         }
         return super.onKeyDown(keyCode, event);

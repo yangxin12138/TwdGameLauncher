@@ -9,5 +9,6 @@
     <string name="index_music">음악</string>
     <string name="index_image">사진</string>
     <string name="index_video">비디오</string>
+    <string name="index_tiktok">TikTok</string>
 
 </resources>
