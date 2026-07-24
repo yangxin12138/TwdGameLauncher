@@ -27,6 +27,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.twd.twdgamelauncher.utils.SoundHelper;
 import com.twd.twdgamelauncher.utils.SystemStatusManager;
 import com.twd.twdgamelauncher.utils.TimeUpdateManager;
 import com.twd.twdgamelauncher.utils.Utils;
@@ -41,14 +42,17 @@ import java.util.TimeZone;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
+    private SoundHelper soundHelper;
+
     LinearLayout ll_game;
     LinearLayout ll_youtube;
     LinearLayout ll_music;
     LinearLayout ll_video;
     LinearLayout ll_image;
     LinearLayout ll_settings;
+    LinearLayout ll_tiktok;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_files;
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -63,6 +67,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
+        soundHelper = SoundHelper.getInstance(this);
+
         ll_game = findViewById(R.id.ll_game);
         ll_youtube = findViewById(R.id.ll_youtube);
         ll_music = findViewById(R.id.ll_music);
@@ -110,9 +116,18 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void openTikTok() {
+        Intent intent = getPackageManager().getLaunchIntentForPackage("com.moon.cloudchrome");
+        if (intent != null) {
+            intent.putExtra("appId", "00001");
+            startActivity(intent);
+        }
+    }
+
     @SuppressLint("MissingSuperCall")
     @Override
     public void onBackPressed() {
+        soundHelper.playSelect();
     }
 
     @Override
@@ -121,6 +136,10 @@ public class MainActivity extends AppCompatActivity {
         timerHandler.removeCallbacks(updateTimeRunnable);
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
+        }
+        // 释放音效
+        if(soundHelper != null){
+            soundHelper.release();
         }
     }
     @Override
@@ -136,6 +155,7 @@ public class MainActivity extends AppCompatActivity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
+                soundHelper.playConfirm(); // 确认音效
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
                 if (ll_settings.hasFocus()) {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
@@ -159,6 +179,9 @@ public class MainActivity extends AppCompatActivity {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
+                } else if (ll_tiktok.hasFocus()) {
+                    openTikTok();
+                    return true; // tiktok
                 }
         }
         return super.onKeyDown(keyCode, event);
@@ -170,6 +193,7 @@ public class MainActivity extends AppCompatActivity {
             if (hasFocus){
                 layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
                 iv.setImageResource(focusRes);
+                soundHelper.playSelect();
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
                 iv.setImageResource(normalRes);
