@@ -50,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_video;
     LinearLayout ll_image;
     LinearLayout ll_settings;
-    LinearLayout ll_tiktok;
 
     private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
@@ -116,13 +115,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void openTikTok() {
-        Intent intent = getPackageManager().getLaunchIntentForPackage("com.moon.cloudchrome");
-        if (intent != null) {
-            intent.putExtra("appId", "00001");
-            startActivity(intent);
-        }
-    }
 
     @SuppressLint("MissingSuperCall")
     @Override
@@ -179,9 +171,6 @@ public class MainActivity extends AppCompatActivity {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
-                } else if (ll_tiktok.hasFocus()) {
-                    openTikTok();
-                    return true; // tiktok
                 }
         }
         return super.onKeyDown(keyCode, event);

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">Joc</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">Fișiere</string>
+    <string name="index_settings">Setări</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">Înapoi</string>
+    <string name="index_music">Muzica</string>
+    <string name="index_image">Imagine</string>
+    <string name="index_video">Video</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">เกม</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">ไฟล์</string>
+    <string name="index_settings">การตั้งค่า</string>
+    <string name="bt_ok">โอเค</string>
+    <string name="bt_back">กลับ</string>
+    <string name="index_music">ดนตรี</string>
+    <string name="index_image">ภาพ</string>
+    <string name="index_video">วิดีโอ</string>
+</resources>
