@@ -119,7 +119,6 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("MissingSuperCall")
     @Override
     public void onBackPressed() {
-        soundHelper.playSelect();
     }
 
     @Override
@@ -128,10 +127,6 @@ public class MainActivity extends AppCompatActivity {
         timerHandler.removeCallbacks(updateTimeRunnable);
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
-        }
-        // 释放音效
-        if(soundHelper != null){
-            soundHelper.release();
         }
     }
     @Override
@@ -147,7 +142,6 @@ public class MainActivity extends AppCompatActivity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
-                soundHelper.playConfirm(); // 确认音效
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
                 if (ll_settings.hasFocus()) {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
@@ -182,7 +176,6 @@ public class MainActivity extends AppCompatActivity {
             if (hasFocus){
                 layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
                 iv.setImageResource(focusRes);
-                soundHelper.playSelect();
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
                 iv.setImageResource(normalRes);

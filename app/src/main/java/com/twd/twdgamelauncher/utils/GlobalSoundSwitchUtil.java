@@ -12,10 +12,10 @@ public class GlobalSoundSwitchUtil {
      */
     public static boolean isSoundEffectOpen(ContentResolver cr) {
         try {
-            int value = Settings.Global.getInt(cr, KEY_SOUND_EFFECT);
+            int value = Settings.System.getInt(cr, Settings.System.SOUND_EFFECTS_ENABLED);
             return value == 1;
         } catch (Settings.SettingNotFoundException e) {
-            // 不存在这条记录 → 默认开启音效
+            // 系统默认开启音效
             return true;
         }
     }
@@ -25,6 +25,6 @@ public class GlobalSoundSwitchUtil {
      */
     public static void setSoundEffect(ContentResolver cr, boolean open) {
         int val = open ? 1 : 0;
-        Settings.Global.putInt(cr, KEY_SOUND_EFFECT, val);
+        Settings.System.putInt(cr, Settings.System.SOUND_EFFECTS_ENABLED, val);
     }
 }

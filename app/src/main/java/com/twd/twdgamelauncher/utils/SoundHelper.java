@@ -46,7 +46,7 @@ public class SoundHelper {
         if (!GlobalSoundSwitchUtil.isSoundEffectOpen(appContext.getContentResolver())) {
             return;
         }
-        soundPool.play(soundSelect, 0.8f, 0.8f, 1, 0, 1f);
+        //soundPool.play(soundSelect, 0.8f, 0.8f, 1, 0, 1f);
     }
 
     /**
@@ -56,7 +56,7 @@ public class SoundHelper {
         if (!GlobalSoundSwitchUtil.isSoundEffectOpen(appContext.getContentResolver())) {
             return;
         }
-        soundPool.play(soundConfirm, 0.8f, 0.8f, 1, 0, 1f);
+        //soundPool.play(soundConfirm, 0.8f, 0.8f, 1, 0, 1f);
     }
 
     public void release() {
