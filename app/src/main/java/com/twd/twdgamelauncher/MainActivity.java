@@ -43,10 +43,12 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
     private static final String TAG = "MainActivity";
     FrameLayout fl_game;
     FrameLayout fl_youtube;
-    FrameLayout fl_files;
     FrameLayout fl_settings;
+    FrameLayout fl_music;
+    FrameLayout fl_image;
+    FrameLayout fl_video;
 
-    private FrameLayout fl_border_game, fl_border_youtube, fl_border_files, fl_border_settings;
+    private FrameLayout fl_border_game, fl_border_youtube, fl_border_settings,fl_border_music,fl_border_image,fl_border_video;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -63,20 +65,26 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
     private void initView(){
         fl_game = findViewById(R.id.fl_game);
         fl_youtube = findViewById(R.id.fl_youtube);
-        fl_files = findViewById(R.id.fl_files);
         fl_settings = findViewById(R.id.fl_settings);
+        fl_music = findViewById(R.id.fl_music);
+        fl_image = findViewById(R.id.fl_image);
+        fl_video = findViewById(R.id.fl_video);
 
         fl_border_game = findViewById(R.id.fl_border_game);
         fl_border_youtube = findViewById(R.id.fl_border_youtube);
-        fl_border_files = findViewById(R.id.fl_border_files);
         fl_border_settings = findViewById(R.id.fl_border_settings);
+        fl_border_music = findViewById(R.id.fl_border_music);
+        fl_border_image = findViewById(R.id.fl_border_image);
+        fl_border_video = findViewById(R.id.fl_border_video);
 
 
         // 统一绑定焦点监听
         fl_game.setFocusableInTouchMode(true); fl_game.setOnFocusChangeListener(this::onFocusChange);
         fl_youtube.setFocusableInTouchMode(true); fl_youtube.setOnFocusChangeListener(this::onFocusChange);
-        fl_files.setFocusableInTouchMode(true); fl_files.setOnFocusChangeListener(this::onFocusChange);
         fl_settings.setFocusableInTouchMode(true); fl_settings.setOnFocusChangeListener(this::onFocusChange);
+        fl_music.setFocusableInTouchMode(true); fl_music.setOnFocusChangeListener(this::onFocusChange);
+        fl_image.setFocusableInTouchMode(true); fl_image.setOnFocusChangeListener(this::onFocusChange);
+        fl_video.setFocusableInTouchMode(true); fl_video.setOnFocusChangeListener(this::onFocusChange);
 
         tv_time = findViewById(R.id.tv_time);
         fl_game.requestFocus();
@@ -138,9 +146,15 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 } else if (fl_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                }else if (fl_files.hasFocus()) {
-                    openApp("com.vsoontech.mos.filemanager","com.vsoontech.filemanager.business.index.IndexAty");
-                    return true; // 文件管理
+                } else if (fl_music.hasFocus()) {
+                    launchMediaPlayer("all_storages","Music");
+                    return true; // youtube
+                }else if (fl_image.hasFocus()) {
+                    launchMediaPlayer("all_storages","Picture");
+                    return true; // youtube
+                }else if (fl_video.hasFocus()) {
+                    launchMediaPlayer("all_storages","Video");
+                    return true; // youtube
                 }
         }
         return super.onKeyDown(keyCode, event);
@@ -230,10 +244,14 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 fl_border_game.setBackgroundResource(R.drawable.border_white);
             } else if (view.getId() == R.id.fl_youtube) {
                 fl_border_youtube.setBackgroundResource(R.drawable.border_white);
-            } else if (view.getId() == R.id.fl_files) {
-                fl_border_files.setBackgroundResource(R.drawable.border_white);
             }else if (view.getId() == R.id.fl_settings) {
                 fl_border_settings.setBackgroundResource(R.drawable.border_white);
+            }else if (view.getId() == R.id.fl_music) {
+                fl_border_music.setBackgroundResource(R.drawable.border_white);
+            }else if (view.getId() == R.id.fl_image) {
+                fl_border_image.setBackgroundResource(R.drawable.border_white);
+            }else if (view.getId() == R.id.fl_video) {
+                fl_border_video.setBackgroundResource(R.drawable.border_white);
             }
         }else {
             view.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
@@ -241,12 +259,30 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 fl_border_game.setBackground(null);
             } else if (view.getId() == R.id.fl_youtube) {
                 fl_border_youtube.setBackground(null);
-            } else if (view.getId() == R.id.fl_files) {
-                fl_border_files.setBackground(null);
-            }else if (view.getId() == R.id.fl_settings) {
+            } else if (view.getId() == R.id.fl_settings) {
                 fl_border_settings.setBackground(null);
+            }else if (view.getId() == R.id.fl_music) {
+                fl_border_music.setBackground(null);
+            }else if (view.getId() == R.id.fl_image) {
+                fl_border_image.setBackground(null);
+            }else if (view.getId() == R.id.fl_video) {
+                fl_border_video.setBackground(null);
             }
 
         }
+    }
+
+    /**
+     * 启动多媒体播放器界面，
+     *
+     * @param path 访问路径。值为all_storages，则为查看所有存储空间
+     * @param fileType 文件类型值 - 图片：Picture, 音乐：Music, 视频：Video
+     */
+    private void launchMediaPlayer(String path, String fileType) {
+        Intent intent = new Intent();
+        intent.setClassName("com.ty.mediaplayer", "com.ty.mediaplayer.activity.FolderGridActivity");
+        intent.putExtra("path", path);
+        intent.putExtra("file_type", fileType);
+        startActivity(intent);
     }
 }

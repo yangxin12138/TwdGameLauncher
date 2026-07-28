@@ -19,7 +19,7 @@
         android:icon="@mipmap/launchernet_icon"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/launchernet_icon"
-        android:supportsRtl="true"
+        android:supportsRtl="false"
         android:theme="@style/Theme.TwdGameLauncher"
         tools:targetApi="31">
         <activity

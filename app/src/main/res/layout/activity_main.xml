@@ -108,15 +108,14 @@
         <!-- 游戏图标 -->
         <FrameLayout
             android:id="@+id/fl_game"
-            android:layout_width="355dp"
+            android:layout_width="240dp"
             android:layout_height="190dp"
-            android:layout_marginStart="50dp"
+            android:layout_marginStart="45dp"
             android:layout_marginTop="50dp"
             android:clickable="true"
             android:focusable="true"
-
             android:nextFocusRight="@id/fl_youtube"
-            android:nextFocusDown="@id/fl_files"
+            android:nextFocusDown="@id/fl_music"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -125,7 +124,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
-                android:src="@drawable/ic_game_r36s" />
+                android:src="@drawable/game" />
 
             <FrameLayout
                 android:id="@+id/fl_border_game"
@@ -139,13 +138,14 @@
         <!-- YouTube图标 -->
         <FrameLayout
             android:id="@+id/fl_youtube"
-            android:layout_width="355dp"
+            android:layout_width="240dp"
             android:layout_height="190dp"
             android:layout_marginTop="50dp"
             android:clickable="true"
             android:focusable="true"
             android:nextFocusLeft="@id/fl_game"
-            android:nextFocusDown="@id/fl_settings"
+            android:nextFocusRight="@id/fl_settings"
+            android:nextFocusDown="@id/fl_image"
             app:layout_constraintStart_toEndOf="@+id/fl_game"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -154,7 +154,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
-                android:src="@drawable/ic_youtube" />
+                android:src="@drawable/youtube" />
 
             <FrameLayout
                 android:id="@+id/fl_border_youtube"
@@ -165,55 +165,24 @@
                 android:padding="5dp" /> <!-- 边框宽度 -->
         </FrameLayout>
 
-
-        <!-- 文件图标 -->
-        <FrameLayout
-            android:id="@+id/fl_files"
-            android:layout_width="355dp"
-            android:layout_height="190dp"
-            android:layout_marginStart="50dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:nextFocusRight="@id/fl_settings"
-            android:nextFocusUp="@id/fl_game"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fl_game">
-
-            <ImageView
-                android:id="@+id/im_files"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="fitXY"
-                android:src="@drawable/ic_files" />
-
-            <FrameLayout
-                android:id="@+id/fl_border_files"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clickable="false"
-                android:focusable="false"
-                android:padding="5dp" /> <!-- 边框宽度 -->
-        </FrameLayout>
-
-
-        <!-- 设置图标 -->
         <FrameLayout
             android:id="@+id/fl_settings"
-            android:layout_width="355dp"
+            android:layout_width="240dp"
             android:layout_height="190dp"
+            android:layout_marginTop="50dp"
             android:clickable="true"
             android:focusable="true"
-            android:nextFocusLeft="@id/fl_files"
-            android:nextFocusUp="@id/fl_youtube"
-            app:layout_constraintStart_toEndOf="@+id/fl_files"
-            app:layout_constraintTop_toBottomOf="@+id/fl_game">
+            android:nextFocusLeft="@id/fl_youtube"
+            android:nextFocusDown="@id/fl_video"
+            app:layout_constraintStart_toEndOf="@+id/fl_youtube"
+            app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/im_settings"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
-                android:src="@drawable/ic_settings" />
+                android:src="@drawable/settings" />
 
             <FrameLayout
                 android:id="@+id/fl_border_settings"
@@ -225,6 +194,90 @@
         </FrameLayout>
 
 
+        <!-- 文件图标 -->
+        <FrameLayout
+            android:id="@+id/fl_music"
+            android:layout_width="240dp"
+            android:layout_height="190dp"
+            android:layout_marginStart="45dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusRight="@id/fl_image"
+            android:nextFocusUp="@id/fl_game"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/fl_game">
+
+            <ImageView
+                android:id="@+id/im_music"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/music" />
+
+            <FrameLayout
+                android:id="@+id/fl_border_music"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:focusable="false"
+                android:padding="5dp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/fl_image"
+            android:layout_width="240dp"
+            android:layout_height="190dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusLeft="@id/fl_music"
+            android:nextFocusRight="@id/fl_video"
+            android:nextFocusUp="@id/fl_youtube"
+            app:layout_constraintStart_toEndOf="@+id/fl_music"
+            app:layout_constraintTop_toBottomOf="@+id/fl_game">
+
+            <ImageView
+                android:id="@+id/im_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/image" />
+
+            <FrameLayout
+                android:id="@+id/fl_border_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:focusable="false"
+                android:padding="5dp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/fl_video"
+            android:layout_width="240dp"
+            android:layout_height="190dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusLeft="@id/fl_image"
+            android:nextFocusUp="@id/fl_settings"
+            app:layout_constraintStart_toEndOf="@+id/fl_image"
+            app:layout_constraintTop_toBottomOf="@+id/fl_game">
+
+            <ImageView
+                android:id="@+id/im_video"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/video" />
+
+            <FrameLayout
+                android:id="@+id/fl_border_video"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clickable="false"
+                android:focusable="false"
+                android:padding="5dp" />
+        </FrameLayout>
+
         <!-- 底部提示栏 保持不变 -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -233,7 +286,7 @@
             android:gravity="end|center_vertical"
             android:orientation="horizontal"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fl_settings">
+            app:layout_constraintTop_toBottomOf="@+id/fl_music">
 
             <ImageView
                 android:layout_width="40dp"
