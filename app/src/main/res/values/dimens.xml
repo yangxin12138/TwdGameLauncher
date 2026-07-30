@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="battery_num_size">20sp</dimen>
+    <dimen name="topLayout_marginTop">10dp</dimen>
+    <dimen name="topLayout_paddingStart">20dp</dimen>
+    <dimen name="topLayout_paddingEnd">20dp</dimen>
+    <dimen name="topLayout_tv_size">25sp</dimen>
+    <dimen name="topLayout_tv_marginStart">10dp</dimen>
+    <dimen name="topLayout_spacing">10dp</dimen>
+    <dimen name="topLayout_iv_marginStart">15dp</dimen>
+
+    <!--for 640x480 160dpi-->
+    <dimen name="content_ll_padding">20dp</dimen>
+    <dimen name="content_ll_width">200dp</dimen>
+    <dimen name="content_ll_height">180dp</dimen>
+    <dimen name="content_ll_marginStart">50dp</dimen>
+    <dimen name="content_ll_marginTop">60dp</dimen>
+    <dimen name="content_ll_second_marginTop">60dp</dimen>
+    <dimen name="content_ll_tv_size">26sp</dimen>
+
+    <dimen name="bottom_marginTop">30dp</dimen>
+    <dimen name="bottom_iv_width">40dp</dimen>
+    <dimen name="bottom_tv_marginStart">5dp</dimen>
+    <dimen name="bottom_iv_marginStart">10dp</dimen>
+    <dimen name="bottom_tv_size">25sp</dimen>
 </resources>

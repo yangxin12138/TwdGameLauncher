@@ -17,9 +17,9 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.08"
         android:orientation="horizontal"
-        android:layout_marginTop="10dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp">
+        android:layout_marginTop="@dimen/topLayout_marginTop"
+        android:paddingStart="@dimen/topLayout_paddingStart"
+        android:paddingEnd="@dimen/topLayout_paddingEnd">
 
         <TextView
             android:id="@+id/tv_time"
@@ -27,9 +27,9 @@
             android:layout_height="0dp"
             android:text="13:16"
             android:textColor="@color/white"
-            android:textSize="25sp"
+            android:textSize="@dimen/topLayout_tv_size"
             android:gravity="center_vertical"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="@dimen/topLayout_tv_marginStart"
             app:layout_constraintEnd_toStartOf="@+id/rt_linearlayout"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -46,7 +46,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:orientation="horizontal"
-            android:spacing="10dp">
+            android:spacing="@dimen/topLayout_spacing">
 
             <ImageView
                 android:id="@+id/im_sdcard"
@@ -61,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:src="@drawable/ic_wifi"
-                android:layout_marginStart="15dp"/>
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
 
             <ImageView
                 android:id="@+id/im_battery"
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:src="@drawable/ic_battery_full"
-                android:layout_marginStart="15dp"/>
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
             <TextView
                 android:id="@+id/tv_battery"
                 android:layout_width="wrap_content"
@@ -78,14 +78,14 @@
                 android:text="%59"
                 android:textSize="@dimen/battery_num_size"
                 android:textColor="@color/white"
-                android:layout_marginStart="15dp"/>
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
             <ImageView
                 android:id="@+id/im_charging"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:src="@drawable/ic_charging"
-                android:layout_marginStart="15dp"/>
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -98,16 +98,16 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/content_ll_padding"
         android:paddingTop="0dp"
-        android:paddingEnd="20dp">
+        android:paddingEnd="@dimen/content_ll_padding">
 
         <LinearLayout
             android:id="@+id/ll_game"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -135,15 +135,15 @@
                 android:gravity="bottom"
                 android:text="@string/index_game"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ll_youtube"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -172,15 +172,15 @@
                 android:gravity="bottom"
                 android:text="@string/index_youtube"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ll_settings"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -209,16 +209,16 @@
                 android:gravity="bottom"
                 android:text="@string/index_settings"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
 
         <LinearLayout
             android:id="@+id/ll_music"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -247,15 +247,15 @@
                 android:gravity="bottom"
                 android:text="@string/index_music"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ll_image"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -284,15 +284,15 @@
                 android:gravity="bottom"
                 android:text="@string/index_image"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/ll_video"
-            android:layout_width="200dp"
-            android:layout_height="180dp"
-            android:layout_marginStart="50dp"
-            android:layout_marginTop="60dp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
@@ -320,44 +320,44 @@
                 android:gravity="bottom"
                 android:text="@string/index_video"
                 android:textColor="#fff"
-                android:textSize="26sp" />
+                android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="@dimen/bottom_marginTop"
             android:gravity="end|center_vertical"
             app:layout_constraintStart_toStartOf="parent"
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@+id/ll_music">
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
                 android:src="@drawable/tip_ok"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bt_ok"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
                 android:textColor="@color/white"
-                android:textSize="25sp"/>
+                android:textSize="@dimen/bottom_tv_size"/>
 
             <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="10dp"
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:layout_marginStart="@dimen/bottom_iv_marginStart"
                 android:src="@drawable/tip_back"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/bt_back"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
                 android:textColor="@color/white"
-                android:textSize="25sp"/>
+                android:textSize="@dimen/bottom_tv_size"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
