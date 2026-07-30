@@ -4,6 +4,9 @@
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Archivos</string>
     <string name="index_settings">Configuración</string>
+    <string name="index_music">Música</string>
+    <string name="index_image">Imagen</string>
+    <string name="index_video">Vídeo</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Atrás</string>
 

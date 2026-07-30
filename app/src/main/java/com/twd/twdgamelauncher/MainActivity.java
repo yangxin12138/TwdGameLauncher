@@ -43,10 +43,12 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MainActivity";
     LinearLayout ll_game;
     LinearLayout ll_youtube;
-    LinearLayout ll_files;
     LinearLayout ll_settings;
+    LinearLayout ll_music;
+    LinearLayout ll_image;
+    LinearLayout ll_video;
 
-    private ImageView im_game, im_youtube, im_files, im_settings;
+    private ImageView im_game, im_youtube, im_settings,im_music,im_image,im_video;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -61,20 +63,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        ll_game = findViewById(R.id.ll_game);
-        ll_youtube = findViewById(R.id.ll_youtube);
-        ll_files = findViewById(R.id.ll_files);
-        ll_settings = findViewById(R.id.ll_settings);
-        im_game = findViewById(R.id.im_game);
-        im_youtube = findViewById(R.id.im_youtube);
-        im_files = findViewById(R.id.im_files);
-        im_settings = findViewById(R.id.im_settings);
+        ll_game = findViewById(R.id.ll_game); ll_music = findViewById(R.id.ll_music);
+        ll_youtube = findViewById(R.id.ll_youtube); ll_image = findViewById(R.id.ll_image);
+        ll_settings = findViewById(R.id.ll_settings); ll_video = findViewById(R.id.ll_video);
+        im_game = findViewById(R.id.im_game); im_music = findViewById(R.id.im_music);
+        im_youtube = findViewById(R.id.im_youtube); im_image = findViewById(R.id.im_image);
+        im_settings = findViewById(R.id.im_settings); im_video = findViewById(R.id.im_video);
 
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
         setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
-        setFocusListener(ll_files, im_files, R.drawable.file_normal, R.drawable.file_focus);
         setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_music,im_music,R.drawable.music_normal,R.drawable.music_focus);
+        setFocusListener(ll_image,im_image,R.drawable.image_normal,R.drawable.image_focus);
+        setFocusListener(ll_video,im_video,R.drawable.video_normal,R.drawable.video_focus);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -137,9 +139,15 @@ public class MainActivity extends AppCompatActivity {
                 } else if (ll_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                }else if (ll_files.hasFocus()) {
-                    openApp("com.vsoontech.mos.filemanager","com.vsoontech.filemanager.business.index.IndexAty");
-                    return true; // 文件管理
+                }else if (ll_music.hasFocus()) {
+                    launchMediaPlayer("all_storages","Music");
+                    return true; // Music
+                }else if (ll_image.hasFocus()) {
+                    launchMediaPlayer("all_storages","Picture");
+                    return true; // image
+                }else if (ll_video.hasFocus()) {
+                    launchMediaPlayer("all_storages","Video");
+                    return true; // video
                 }
         }
         return super.onKeyDown(keyCode, event);
@@ -229,5 +237,19 @@ public class MainActivity extends AppCompatActivity {
         }
         // 电池图标始终显示
         ivBattery.setVisibility(ImageView.VISIBLE);
+    }
+
+    /**
+     * 启动多媒体播放器界面，
+     *
+     * @param path 访问路径。值为all_storages，则为查看所有存储空间
+     * @param fileType 文件类型值 - 图片：Picture, 音乐：Music, 视频：Video
+     */
+    private void launchMediaPlayer(String path, String fileType) {
+        Intent intent = new Intent();
+        intent.setClassName("com.ty.mediaplayer", "com.ty.mediaplayer.activity.FolderGridActivity");
+        intent.putExtra("path", path);
+        intent.putExtra("file_type", fileType);
+        startActivity(intent);
     }
 }
