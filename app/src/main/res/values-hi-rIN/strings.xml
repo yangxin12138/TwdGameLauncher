@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">गेम</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">फाइलें</string>
+    <string name="index_settings">सेटिंग्स</string>
+    <string name="bt_ok">ठीक है</string>
+    <string name="bt_back">पीछे</string>
+    <string name="index_music">संगीत</string>
+    <string name="index_image">छवि</string>
+    <string name="index_video">वीडियो</string>
+</resources>

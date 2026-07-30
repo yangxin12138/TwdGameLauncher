@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">Hra</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">Soubory</string>
+    <string name="index_settings">Nastavení</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">Zpět</string>
+    <string name="index_music">Hudba</string>
+    <string name="index_image">Obrázek</string>
+    <string name="index_video">Video</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">Spil</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">Filer</string>
+    <string name="index_settings">Indstillinger</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">Tilbage</string>
+    <string name="index_music">Musik</string>
+    <string name="index_image">Billede</string>
+    <string name="index_video">Video</string>
+</resources>

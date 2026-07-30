@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">GameLauncher</string>
+    <string name="index_game">Гра</string>
+    <string name="index_youtube">YouTube</string>
+    <string name="index_file">Файли</string>
+    <string name="index_settings">Налаштування</string>
+    <string name="bt_ok">ОК</string>
+    <string name="bt_back">Назад</string>
+    <string name="index_music">Музика</string>
+    <string name="index_image">Зображення</string>
+    <string name="index_video">Відео</string>
+</resources>

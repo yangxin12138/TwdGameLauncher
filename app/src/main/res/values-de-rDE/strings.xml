@@ -4,10 +4,10 @@
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Dateien</string>
     <string name="index_settings">Einstellungen</string>
+    <string name="bt_ok">OK</string>
+    <string name="bt_back">Zurück</string>
     <string name="index_music">Musik</string>
     <string name="index_image">Bild</string>
     <string name="index_video">Video</string>
-    <string name="bt_ok">OK</string>
-    <string name="bt_back">Zurück</string>
 
 </resources>
