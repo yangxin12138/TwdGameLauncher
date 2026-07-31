@@ -14,11 +14,11 @@
     <dimen name="content_ll_width">220dp</dimen>
     <dimen name="content_ll_height">200dp</dimen>
     <dimen name="content_ll_marginStart">47dp</dimen>
-    <dimen name="content_ll_marginTop">50dp</dimen>
+    <dimen name="content_ll_marginTop">40dp</dimen>
     <dimen name="content_ll_second_marginTop">30dp</dimen>
     <dimen name="content_ll_tv_size">26sp</dimen>
 
-    <dimen name="bottom_marginTop">30dp</dimen>
+    <dimen name="bottom_marginTop">35dp</dimen>
     <dimen name="bottom_paddingEnd">50dp</dimen>
     <dimen name="bottom_iv_width">40dp</dimen>
     <dimen name="bottom_tv_marginStart">5dp</dimen>

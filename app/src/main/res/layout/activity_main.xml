@@ -26,7 +26,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:text="13:16"
-            android:textColor="@color/white"
+            android:textColor="@color/text_gray"
             android:textSize="@dimen/topLayout_tv_size"
             android:gravity="center_vertical"
             android:layout_marginStart="@dimen/topLayout_tv_marginStart"
@@ -77,7 +77,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="%59"
                 android:textSize="@dimen/battery_num_size"
-                android:textColor="@color/white"
+                android:textColor="@color/text_gray"
                 android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
             <ImageView
                 android:id="@+id/im_charging"
@@ -117,14 +117,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_game"
+            <FrameLayout
+                android:id="@+id/fl_game"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/game_normal" />
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_game"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/game"
+                    android:padding="1dp"/>
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_game"
@@ -134,7 +140,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_game"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -154,14 +160,20 @@
             app:layout_constraintStart_toEndOf="@+id/ll_game"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_youtube"
+            <FrameLayout
+                android:id="@+id/fl_youtube"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/youtube_normal" />
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_youtube"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/youtube"
+                    android:padding="1dp"/>
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_youtube"
@@ -171,7 +183,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_youtube"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -191,14 +203,20 @@
             app:layout_constraintStart_toEndOf="@+id/ll_youtube"
             app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_settings"
+            <FrameLayout
+                android:id="@+id/fl_settings"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/settings_normal" />
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/setting"
+                    android:padding="1dp"/>
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_settings"
@@ -208,7 +226,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_settings"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -229,14 +247,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_music"
+            <FrameLayout
+                android:id="@+id/fl_music"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/music_normal" />
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_music"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/music"
+                    android:padding="1dp"/>
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_music"
@@ -246,7 +270,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_music"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -266,14 +290,20 @@
             app:layout_constraintStart_toEndOf="@id/ll_music"
             app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_image"
+            <FrameLayout
+                android:id="@+id/fl_image"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/image_normal" />
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/image"
+                    android:padding="1dp"/>
+            </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_image"
@@ -283,7 +313,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_image"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -302,15 +332,20 @@
             app:layout_constraintStart_toEndOf="@id/ll_image"
             app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
-            <ImageView
-                android:duplicateParentState="true"
-                android:id="@+id/im_video"
+            <FrameLayout
+                android:id="@+id/fl_video"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"
-                android:scaleType="fitXY"
-                android:src="@drawable/video_normal" />
-
+                android:layout_weight="4"
+                android:duplicateParentState="true">
+                <ImageView
+                    android:id="@+id/im_video"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/video"
+                    android:padding="1dp"/>
+            </FrameLayout>
             <TextView
                 android:id="@+id/tv_video"
                 android:layout_width="wrap_content"
@@ -319,7 +354,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_video"
-                android:textColor="#fff"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -343,7 +378,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/bt_ok"
                 android:layout_marginStart="@dimen/bottom_tv_marginStart"
-                android:textColor="@color/white"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/bottom_tv_size"/>
 
             <ImageView
@@ -357,7 +392,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/bt_back"
                 android:layout_marginStart="@dimen/bottom_tv_marginStart"
-                android:textColor="@color/white"
+                android:textColor="@color/text_gray"
                 android:textSize="@dimen/bottom_tv_size"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

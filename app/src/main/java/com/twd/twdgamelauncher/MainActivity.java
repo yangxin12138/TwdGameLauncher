@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -48,7 +50,8 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_image;
     LinearLayout ll_video;
 
-    private ImageView im_game, im_youtube, im_settings,im_music,im_image,im_video;
+    FrameLayout fl_game,fl_youtube,fl_settings,fl_music,fl_image,fl_video;
+    private Drawable focusBorder;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -66,17 +69,23 @@ public class MainActivity extends AppCompatActivity {
         ll_game = findViewById(R.id.ll_game); ll_music = findViewById(R.id.ll_music);
         ll_youtube = findViewById(R.id.ll_youtube); ll_image = findViewById(R.id.ll_image);
         ll_settings = findViewById(R.id.ll_settings); ll_video = findViewById(R.id.ll_video);
-        im_game = findViewById(R.id.im_game); im_music = findViewById(R.id.im_music);
-        im_youtube = findViewById(R.id.im_youtube); im_image = findViewById(R.id.im_image);
-        im_settings = findViewById(R.id.im_settings); im_video = findViewById(R.id.im_video);
+
+        fl_game = findViewById(R.id.fl_game);
+        fl_youtube = findViewById(R.id.fl_youtube);
+        fl_settings = findViewById(R.id.fl_settings);
+        fl_music = findViewById(R.id.fl_music);
+        fl_image = findViewById(R.id.fl_image);
+        fl_video = findViewById(R.id.fl_video);
+        // 加载边框drawable（border_black.xml）
+        focusBorder = ContextCompat.getDrawable(this,R.drawable.border_black);
 
         // 统一绑定焦点监听
-        setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
-        setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
-        setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
-        setFocusListener(ll_music,im_music,R.drawable.music_normal,R.drawable.music_focus);
-        setFocusListener(ll_image,im_image,R.drawable.image_normal,R.drawable.image_focus);
-        setFocusListener(ll_video,im_video,R.drawable.video_normal,R.drawable.video_focus);
+        setFocusListener(ll_game, fl_game);
+        setFocusListener(ll_youtube, fl_youtube);
+        setFocusListener(ll_settings, fl_settings);
+        setFocusListener(ll_music,fl_music);
+        setFocusListener(ll_image,fl_image);
+        setFocusListener(ll_video,fl_video);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -154,14 +163,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
+    private void setFocusListener(View layout, FrameLayout frameLayout){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
                 layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
-                iv.setImageResource(focusRes);
+                frameLayout.setForeground(focusBorder);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
-                iv.setImageResource(normalRes);
+                frameLayout.setForeground(null);
             }
         });
     }
