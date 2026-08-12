@@ -83,12 +83,12 @@ public class MainActivity extends AppCompatActivity {
         im_settings = findViewById(R.id.im_settings);
 
         // 统一绑定焦点监听
-        setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
-        setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
-        setFocusListener(ll_music, im_music, R.drawable.music_normal, R.drawable.music_focus);
-        setFocusListener(ll_video, im_video, R.drawable.video_normal, R.drawable.video_focus);
-        setFocusListener(ll_image, im_image, R.drawable.image_normal, R.drawable.image_focus);
-        setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_game);
+        setFocusListener(ll_youtube);
+        setFocusListener(ll_music);
+        setFocusListener(ll_video);
+        setFocusListener(ll_image);
+        setFocusListener(ll_settings);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -171,14 +171,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
+    private void setFocusListener(View layout){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
                 layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
-                iv.setImageResource(focusRes);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
-                iv.setImageResource(normalRes);
             }
         });
     }
