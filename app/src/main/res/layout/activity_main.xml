@@ -15,7 +15,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.08"
+        app:layout_constraintHeight_percent="0.05"
         android:orientation="horizontal"
         android:layout_marginTop="@dimen/topLayout_marginTop"
         android:paddingStart="@dimen/topLayout_paddingStart"
@@ -142,7 +142,7 @@
             android:id="@+id/ll_youtube"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginStart="@dimen/content_llinside_marginStart"
             android:layout_marginTop="@dimen/content_ll_marginTop"
             android:clickable="true"
             android:focusable="true"
@@ -175,21 +175,24 @@
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
+
+
+
         <LinearLayout
             android:id="@+id/ll_settings"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_ll_marginStart"
-            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:orientation="vertical"
-            android:nextFocusLeft="@id/ll_youtube"
-            android:nextFocusDown="@id/ll_video"
-            android:nextFocusRight="@id/ll_music"
-            app:layout_constraintStart_toEndOf="@+id/ll_youtube"
-            app:layout_constraintTop_toTopOf="parent">
+            android:nextFocusUp="@id/ll_game"
+            android:nextFocusLeft="@id/ll_settings"
+            android:nextFocusRight="@id/ll_image"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
             <ImageView
                 android:duplicateParentState="true"
@@ -211,23 +214,21 @@
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
-
-
         <LinearLayout
             android:id="@+id/ll_music"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginStart="@dimen/content_llinside_marginStart"
             android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:orientation="vertical"
-            android:nextFocusUp="@id/ll_game"
-            android:nextFocusLeft="@id/ll_settings"
-            android:nextFocusRight="@id/ll_image"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusDown="@id/ll_video"
+            android:nextFocusRight="@id/ll_music"
+            app:layout_constraintStart_toEndOf="@+id/ll_settings"
+            app:layout_constraintTop_toBottomOf="@id/ll_youtube">
 
             <ImageView
                 android:duplicateParentState="true"
@@ -249,7 +250,6 @@
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
-
         <LinearLayout
             android:id="@+id/ll_image"
             android:layout_width="@dimen/content_ll_width"
@@ -263,15 +263,15 @@
             android:nextFocusUp="@id/ll_youtube"
             android:nextFocusLeft="@id/ll_music"
             android:nextFocusRight="@id/ll_video"
-            app:layout_constraintStart_toEndOf="@+id/ll_music"
-            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_music">
 
             <ImageView
-                android:duplicateParentState="true"
                 android:id="@+id/im_image"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="3"
+                android:duplicateParentState="true"
                 android:scaleType="fitXY"
                 android:src="@drawable/image" />
 
@@ -291,7 +291,7 @@
             android:id="@+id/ll_video"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginStart="@dimen/content_llinside_marginStart"
             android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
@@ -300,7 +300,7 @@
             android:nextFocusUp="@id/ll_settings"
             android:nextFocusLeft="@id/ll_image"
             app:layout_constraintStart_toEndOf="@+id/ll_image"
-            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+            app:layout_constraintTop_toBottomOf="@+id/ll_settings">
 
             <ImageView
                 android:duplicateParentState="true"
@@ -326,11 +326,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingEnd="30dp"
             android:layout_marginTop="@dimen/bottom_marginTop"
             android:gravity="end|center_vertical"
             app:layout_constraintStart_toStartOf="parent"
             android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@+id/ll_music">
+            app:layout_constraintTop_toBottomOf="@+id/ll_image">
 
             <ImageView
                 android:layout_width="@dimen/bottom_iv_width"
