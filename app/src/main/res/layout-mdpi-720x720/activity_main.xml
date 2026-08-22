@@ -113,7 +113,7 @@
             android:focusableInTouchMode="true"
             android:orientation="vertical"
             android:nextFocusRight="@id/ll_youtube"
-            android:nextFocusDown="@id/ll_music"
+            android:nextFocusDown="@id/ll_settings"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -150,7 +150,7 @@
             android:orientation="vertical"
             android:nextFocusLeft="@id/ll_game"
             android:nextFocusRight="@id/ll_settings"
-            android:nextFocusDown="@id/ll_image"
+            android:nextFocusDown="@id/ll_music"
             app:layout_constraintStart_toEndOf="@+id/ll_game"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -189,8 +189,9 @@
             android:focusableInTouchMode="true"
             android:orientation="vertical"
             android:nextFocusUp="@id/ll_game"
-            android:nextFocusLeft="@id/ll_settings"
-            android:nextFocusRight="@id/ll_image"
+            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusRight="@id/ll_music"
+            android:nextFocusDown="@id/ll_image"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
@@ -224,9 +225,10 @@
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:orientation="vertical"
-            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusLeft="@id/ll_settings"
             android:nextFocusDown="@id/ll_video"
-            android:nextFocusRight="@id/ll_music"
+            android:nextFocusRight="@id/ll_image"
+            android:nextFocusUp="@id/ll_youtube"
             app:layout_constraintStart_toEndOf="@+id/ll_settings"
             app:layout_constraintTop_toBottomOf="@id/ll_youtube">
 
@@ -260,7 +262,7 @@
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:orientation="vertical"
-            android:nextFocusUp="@id/ll_youtube"
+            android:nextFocusUp="@id/ll_settings"
             android:nextFocusLeft="@id/ll_music"
             android:nextFocusRight="@id/ll_video"
             app:layout_constraintStart_toStartOf="parent"
@@ -297,7 +299,7 @@
             android:focusable="true"
             android:focusableInTouchMode="true"
             android:orientation="vertical"
-            android:nextFocusUp="@id/ll_settings"
+            android:nextFocusUp="@id/ll_music"
             android:nextFocusLeft="@id/ll_image"
             app:layout_constraintStart_toEndOf="@+id/ll_image"
             app:layout_constraintTop_toBottomOf="@+id/ll_settings">
