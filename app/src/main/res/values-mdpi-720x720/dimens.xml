@@ -14,6 +14,7 @@
     <dimen name="content_ll_width">190dp</dimen>
     <dimen name="content_ll_height">180dp</dimen>
     <dimen name="content_ll_marginStart">35dp</dimen>
+    <dimen name="content_ll_marginStart_inside">35dp</dimen>
     <dimen name="content_ll_marginTop">80dp</dimen>
     <dimen name="content_ll_second_marginTop">60dp</dimen>
     <dimen name="content_ll_tv_size">26sp</dimen>
