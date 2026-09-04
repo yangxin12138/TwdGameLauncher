@@ -7,6 +7,6 @@
     <string name="bt_ok">OK</string>
     <string name="bt_back">Înapoi</string>
     <string name="index_music">Muzica</string>
-    <string name="index_image">Imagine</string>
+    <string name="index_image">Foto</string>
     <string name="index_video">Video</string>
 </resources>

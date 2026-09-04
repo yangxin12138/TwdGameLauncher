@@ -7,6 +7,6 @@
     <string name="bt_ok">OK</string>
     <string name="bt_back">Voltar</string>
     <string name="index_music">Música</string>
-    <string name="index_image">Imagem</string>
+    <string name="index_image">Foto</string>
     <string name="index_video">Vídeo</string>
 </resources>

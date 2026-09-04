@@ -87,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
         setFocusListener(ll_music, im_music, R.drawable.music_normal, R.drawable.music_focus);
         setFocusListener(ll_video, im_video, R.drawable.video_normal, R.drawable.video_focus);
-        setFocusListener(ll_image, im_image, R.drawable.image_normal, R.drawable.image_focus);
+        setFocusListener(ll_image, im_image, R.drawable.photo_normal, R.drawable.photo_focus);
         setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
 
         tv_time = findViewById(R.id.tv_time);
@@ -174,10 +174,8 @@ public class MainActivity extends AppCompatActivity {
     private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
-                layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
                 iv.setImageResource(focusRes);
             }else{
-                layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
                 iv.setImageResource(normalRes);
             }
         });
