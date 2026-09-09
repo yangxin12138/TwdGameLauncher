@@ -9,4 +9,5 @@
     <string name="index_music">Hudba</string>
     <string name="index_image">Obraz</string>
     <string name="index_video">Video</string>
+    <string name="index_myapp">Aplikácie</string>
 </resources>

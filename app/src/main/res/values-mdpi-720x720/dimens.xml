@@ -11,15 +11,18 @@
 
     <!--for 640x480 160dpi-->
     <dimen name="content_ll_padding">10dp</dimen>
-    <dimen name="content_ll_width">190dp</dimen>
-    <dimen name="content_ll_height">180dp</dimen>
-    <dimen name="content_ll_marginStart">35dp</dimen>
-    <dimen name="content_ll_marginStart_inside">35dp</dimen>
-    <dimen name="content_ll_marginTop">80dp</dimen>
-    <dimen name="content_ll_second_marginTop">60dp</dimen>
+    <dimen name="content_ll_width">270dp</dimen>
+    <dimen name="content_ll_height">155dp</dimen>
+    <dimen name="content_second_ll_width">170dp</dimen>
+    <dimen name="content_second_ll_height">155dp</dimen>
+    <dimen name="content_ll_marginStart">45dp</dimen>
+    <dimen name="content_ll_marginStart_inside">65dp</dimen>
+    <dimen name="content_ll_marginStart_inside_third">46dp</dimen>
+    <dimen name="content_ll_marginTop">50dp</dimen>
+    <dimen name="content_ll_second_marginTop">30dp</dimen>
     <dimen name="content_ll_tv_size">26sp</dimen>
 
-    <dimen name="bottom_marginTop">50dp</dimen>
+    <dimen name="bottom_marginTop">25dp</dimen>
     <dimen name="bottom_iv_width">40dp</dimen>
     <dimen name="bottom_tv_marginStart">5dp</dimen>
     <dimen name="bottom_iv_marginStart">10dp</dimen>

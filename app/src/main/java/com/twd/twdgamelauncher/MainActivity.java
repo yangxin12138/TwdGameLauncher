@@ -21,15 +21,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-import com.twd.twdgamelauncher.utils.SoundHelper;
 import com.twd.twdgamelauncher.utils.SystemStatusManager;
-import com.twd.twdgamelauncher.utils.TimeUpdateManager;
 import com.twd.twdgamelauncher.utils.Utils;
 
 import java.text.DateFormat;
@@ -42,7 +35,6 @@ import java.util.TimeZone;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
-    private SoundHelper soundHelper;
 
     LinearLayout ll_game;
     LinearLayout ll_youtube;
@@ -50,13 +42,17 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_video;
     LinearLayout ll_image;
     LinearLayout ll_settings;
+    LinearLayout ll_myapp;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_myapp;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
     private Handler timerHandler = new Handler();
+
+    private MyAppsDialog mMyAppsDialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -66,7 +62,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        soundHelper = SoundHelper.getInstance(this);
 
         ll_game = findViewById(R.id.ll_game);
         ll_youtube = findViewById(R.id.ll_youtube);
@@ -74,6 +69,7 @@ public class MainActivity extends AppCompatActivity {
         ll_video = findViewById(R.id.ll_video);
         ll_image = findViewById(R.id.ll_image);
         ll_settings = findViewById(R.id.ll_settings);
+        ll_myapp = findViewById(R.id.ll_myapp);
 
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
@@ -81,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
         im_youtube = findViewById(R.id.im_youtube);
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
+        im_myapp = findViewById(R.id.im_myapp);
 
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
@@ -89,6 +86,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_video, im_video, R.drawable.video_normal, R.drawable.video_focus);
         setFocusListener(ll_image, im_image, R.drawable.image_normal, R.drawable.image_focus);
         setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_myapp,im_myapp,R.drawable.myapp_normal,R.drawable.myapp_focus);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -101,6 +99,9 @@ public class MainActivity extends AppCompatActivity {
         statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard,ivCharging,R.drawable.ic_charging,tvBattery);
         statusManager.registerStatusBroadcasts();
         statusManager.updateAllStatus();
+
+        mMyAppsDialog = new MyAppsDialog(this);
+        mMyAppsDialog.setOnAppSelectedListener(packageName -> openApp(packageName));
     }
 
     private void openApp(String packageName,String className) {
@@ -114,7 +115,21 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "应用不存在" , Toast.LENGTH_LONG).show();
         }
     }
-
+    // 新增一个只传包名的方法
+    private void openApp(String packageName) {
+        try {
+            Intent intent = getPackageManager().getLaunchIntentForPackage(packageName);
+            if (intent != null) {
+                startActivity(intent);
+                Log.i(TAG, "启动应用成功: " + packageName);
+            } else {
+                Toast.makeText(this, "应用未安装", Toast.LENGTH_LONG).show();
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "启动应用失败: " + packageName, e);
+            Toast.makeText(this, "无法启动应用", Toast.LENGTH_LONG).show();
+        }
+    }
 
     @SuppressLint("MissingSuperCall")
     @Override
@@ -127,6 +142,9 @@ public class MainActivity extends AppCompatActivity {
         timerHandler.removeCallbacks(updateTimeRunnable);
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
+        }
+        if (mMyAppsDialog != null) {
+            mMyAppsDialog.dismiss();
         }
     }
     @Override
@@ -153,17 +171,18 @@ public class MainActivity extends AppCompatActivity {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
                 }else if (ll_music.hasFocus()) {
-                    //openApp();
                     launchMediaPlayer("all_storages","Music");
                     return true; // 音乐
                 }else if (ll_image.hasFocus()) {
-                    //openApp();
                     launchMediaPlayer("all_storages","Picture");
                     return true; // 图片
-                }
-                else if (ll_video.hasFocus()) {
-                    //openApp();
+                } else if (ll_video.hasFocus()) {
                     launchMediaPlayer("all_storages","Video");
+                    return true; // 视频
+                }else if (ll_myapp.hasFocus()) {
+                    if (mMyAppsDialog != null && !mMyAppsDialog.isShowing()) {
+                        mMyAppsDialog.show();
+                    }
                     return true; // 视频
                 }
         }
