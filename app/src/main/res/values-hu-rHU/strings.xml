@@ -5,9 +5,13 @@
     <string name="index_file">Fájlok</string>
     <string name="index_settings">Beállítások</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Távolítsa el</string>
     <string name="bt_back">Vissza</string>
     <string name="index_music">Zene</string>
     <string name="index_image">Kép</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Alkalmazások</string>
+    <string name="application_cancel">Mégse</string>
+    <string name="application_confirm">Megerősítés</string>
+    <string name="application_isuninstall">Biztosan törölni szeretnéd ezt az alkalmazást?</string>
 </resources>

@@ -5,9 +5,13 @@
     <string name="index_file">Αρχεία</string>
     <string name="index_settings">Ρυθμίσεις</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Διαγραφή</string>
     <string name="bt_back">πίσω</string>
     <string name="index_music">μουσική</string>
     <string name="index_image">Εικόνα</string>
     <string name="index_video">βίντεο</string>
     <string name="index_myapp">Εφαρμογές</string>
+    <string name="application_cancel">Ακύρωση</string>
+    <string name="application_confirm">Επιβεβαίωση</string>
+    <string name="application_isuninstall">Είσαι σίγουρος ότι θέλεις να απεγκαταστήσεις αυτή την εφαρμογή;</string>
 </resources>

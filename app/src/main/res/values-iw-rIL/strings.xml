@@ -5,9 +5,13 @@
     <string name="index_file">קבצים</string>
     <string name="index_settings">הגדרות</string>
     <string name="bt_ok">בסדר.</string>
+    <string name="bt_uninstall">להסיר התקנה</string>
     <string name="bt_back">חזרה</string>
     <string name="index_music">מוזיקה</string>
     <string name="index_image">תמונה</string>
     <string name="index_video">וידאו</string>
     <string name="index_myapp">יישומים</string>
+    <string name="application_cancel">ביטול</string>
+    <string name="application_confirm">אישור</string>
+    <string name="application_isuninstall">אתה בטוח שאתה רוצה להסיר את האפליקציה הזאת?</string>
 </resources>

@@ -5,9 +5,13 @@
     <string name="index_file">Arquivos</string>
     <string name="index_settings">Configurações</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Desinstalar</string>
     <string name="bt_back">Voltar</string>
     <string name="index_music">Música</string>
     <string name="index_image">Imagem</string>
     <string name="index_video">Vídeo</string>
     <string name="index_myapp">Aplicações</string>
+    <string name="application_cancel">Cancela</string>
+    <string name="application_confirm">Confirma</string>
+    <string name="application_isuninstall">Tem certeza de que deseja desinstalar este app?</string>
 </resources>

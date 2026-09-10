@@ -51,8 +51,6 @@ public class MainActivity extends AppCompatActivity {
     TextView tv_time;
     private Handler timerHandler = new Handler();
 
-    private MyAppsDialog mMyAppsDialog;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -99,9 +97,6 @@ public class MainActivity extends AppCompatActivity {
         statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard,ivCharging,R.drawable.ic_charging,tvBattery);
         statusManager.registerStatusBroadcasts();
         statusManager.updateAllStatus();
-
-        mMyAppsDialog = new MyAppsDialog(this);
-        mMyAppsDialog.setOnAppSelectedListener(packageName -> openApp(packageName));
     }
 
     private void openApp(String packageName,String className) {
@@ -143,9 +138,6 @@ public class MainActivity extends AppCompatActivity {
         if (statusManager != null) {
             statusManager.unregisterStatusBroadcasts();
         }
-        if (mMyAppsDialog != null) {
-            mMyAppsDialog.dismiss();
-        }
     }
     @Override
     protected void onPause() {
@@ -180,10 +172,9 @@ public class MainActivity extends AppCompatActivity {
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
                 }else if (ll_myapp.hasFocus()) {
-                    if (mMyAppsDialog != null && !mMyAppsDialog.isShowing()) {
-                        mMyAppsDialog.show();
-                    }
-                    return true; // 视频
+                    Intent intent = new Intent(MainActivity.this, MyApplicationActivity.class);
+                    startActivity(intent);
+                    return true;
                 }
         }
         return super.onKeyDown(keyCode, event);

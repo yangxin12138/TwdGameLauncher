@@ -5,9 +5,13 @@
     <string name="index_file">فایل‌ها</string>
     <string name="index_settings">تنظیمات</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">حذف نصب</string>
     <string name="bt_back">برگشت</string>
     <string name="index_music">موسیقی</string>
     <string name="index_image">تصویر</string>
     <string name="index_video">ویدئو</string>
     <string name="index_myapp">برنامه های کاربردی</string>
+    <string name="application_cancel">لغو کنید</string>
+    <string name="application_confirm">تایید کنید</string>
+    <string name="application_isuninstall">مطمئنید که می خواهید این برنامه را حذف کنید؟</string>
 </resources>

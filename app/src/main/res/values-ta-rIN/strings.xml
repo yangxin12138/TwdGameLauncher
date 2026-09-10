@@ -5,9 +5,13 @@
     <string name="index_file">கோப்புகள்</string>
     <string name="index_settings">அமைப்புகள்</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">நிறுவு</string>
     <string name="bt_back">Back</string>
     <string name="index_music">இசை</string>
     <string name="index_image">படம்</string>
     <string name="index_video">வீடியோ</string>
     <string name="index_myapp">பயன்பாடுகள்</string>
+    <string name="application_cancel">செய்தி</string>
+    <string name="application_confirm">உறுதிப்படுத்து</string>
+    <string name="application_isuninstall">இந்த பயன்பாட்டை நீக்க விரும்புகிறீர்களா?</string>
 </resources>

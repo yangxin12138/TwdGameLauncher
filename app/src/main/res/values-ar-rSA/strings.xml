@@ -5,9 +5,13 @@
     <string name="index_file">الملفات</string>
     <string name="index_settings">الإعدادات</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">إلغاء التثبيت</string>
     <string name="bt_back">Back</string>
     <string name="index_music">الموسيقى</string>
     <string name="index_image">صورة</string>
     <string name="index_video">فيديو</string>
     <string name="index_myapp">تطبيقي</string>
+    <string name="application_cancel">إلغاء</string>
+    <string name="application_confirm">تأكيد</string>
+    <string name="application_isuninstall">هل أنت متأكد من أنك تريد إلغاء تثبيت هذا التطبيق؟</string>
 </resources>

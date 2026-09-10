@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MyApplicationActivity"
+    android:background="@drawable/bg4"
+    android:orientation="vertical">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/index_myapp"
+        android:textSize="@dimen/topLayout_tv_size"
+        android:textColor="@color/white"
+        android:paddingStart="@dimen/topLayout_tv_marginStart"
+        android:paddingTop="@dimen/topLayout_marginTop"
+        android:paddingBottom="@dimen/topLayout_marginTop"/>
+    <GridView
+        android:id="@+id/gridView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/content_ll_padding"
+        android:paddingEnd="@dimen/content_ll_padding"
+        android:paddingTop="@dimen/content_ll_padding"
+        android:paddingBottom="@dimen/content_ll_padding"
+        android:numColumns="4"
+        android:verticalSpacing="@dimen/topLayout_spacing"
+        android:horizontalSpacing="@dimen/topLayout_spacing"
+        android:stretchMode="columnWidth"
+        android:gravity="center"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingEnd="@dimen/bottom_marginTop"
+        android:paddingBottom="@dimen/bottom_iv_marginStart"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="@dimen/bottom_iv_width"
+            android:layout_height="@dimen/bottom_iv_width"
+            android:src="@drawable/tip_x"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bt_uninstall"
+            android:layout_marginStart="@dimen/bottom_tv_marginStart"
+            android:textColor="@color/white"
+            android:textSize="@dimen/bottom_tv_size"/>
+
+        <ImageView
+            android:layout_width="@dimen/bottom_iv_width"
+            android:layout_height="@dimen/bottom_iv_width"
+            android:layout_marginStart="@dimen/bottom_iv_marginStart"
+            android:src="@drawable/tip_ok"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bt_ok"
+            android:layout_marginStart="@dimen/bottom_tv_marginStart"
+            android:textColor="@color/white"
+            android:textSize="@dimen/bottom_tv_size"/>
+
+        <ImageView
+            android:layout_width="@dimen/bottom_iv_width"
+            android:layout_height="@dimen/bottom_iv_width"
+            android:layout_marginStart="@dimen/bottom_iv_marginStart"
+            android:src="@drawable/tip_back"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/bt_back"
+            android:layout_marginStart="@dimen/bottom_tv_marginStart"
+            android:textColor="@color/white"
+            android:textSize="@dimen/bottom_tv_size" />
+    </LinearLayout>
+</LinearLayout>

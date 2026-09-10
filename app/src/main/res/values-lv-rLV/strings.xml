@@ -5,9 +5,13 @@
     <string name="index_file">Faili</string>
     <string name="index_settings">Iestatījumi</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Nolādēt</string>
     <string name="bt_back">Atpakaļ</string>
     <string name="index_music">Mūzika</string>
     <string name="index_image">Attēls</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Pieteikumi</string>
+    <string name="application_cancel">Atcelt</string>
+    <string name="application_confirm">Apstiprināt</string>
+    <string name="application_isuninstall">Vai jūs esat pārliecināts, ka vēlaties atinstalēt šo programmatūru?</string>
 </resources>

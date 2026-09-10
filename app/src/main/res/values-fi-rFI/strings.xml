@@ -5,9 +5,13 @@
     <string name="index_file">Tiedostot</string>
     <string name="index_settings">Asetukset</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Poista ohjelma</string>
     <string name="bt_back">Takaisin</string>
     <string name="index_music">MusiiK</string>
     <string name="index_image">Kuva</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Sovellukset</string>
+    <string name="application_cancel">Peruuta</string>
+    <string name="application_confirm">Vahvista</string>
+    <string name="application_isuninstall">Oletko varma, että haluat poistaa tämän sovelluksen?</string>
 </resources>

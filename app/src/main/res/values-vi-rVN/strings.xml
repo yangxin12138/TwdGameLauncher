@@ -5,9 +5,13 @@
     <string name="index_file">Tài liệu</string>
     <string name="index_settings">Cài đặt</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Gỡ bỏ</string>
     <string name="bt_back">Trở về</string>
     <string name="index_music">Nhạc</string>
     <string name="index_image">Hình ảnh</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Ứng dụng</string>
+    <string name="application_cancel">Hủy</string>
+    <string name="application_confirm">Xác nhận</string>
+    <string name="application_isuninstall">Bạn có chắc muốn gỡ bỏ ứng dụng này?</string>
 </resources>

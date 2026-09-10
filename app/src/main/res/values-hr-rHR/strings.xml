@@ -5,9 +5,13 @@
     <string name="index_file">Datoteke</string>
     <string name="index_settings">Postavke</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Ukloniti</string>
     <string name="bt_back">Natrag</string>
     <string name="index_music">Muzika</string>
     <string name="index_image">Slika</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Aplikacije</string>
+    <string name="application_cancel">Otkazati</string>
+    <string name="application_confirm">Potvrdi</string>
+    <string name="application_isuninstall">Stvarno želite obrisati ovu aplikaciju?</string>
 </resources>

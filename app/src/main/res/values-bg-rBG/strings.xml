@@ -5,9 +5,13 @@
     <string name="index_file">Файлове</string>
     <string name="index_settings">Настройки</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Деинсталиране</string>
     <string name="bt_back">Обратно</string>
     <string name="index_music">Музика</string>
     <string name="index_image">Image</string>
     <string name="index_video">Видео</string>
     <string name="index_myapp">Приложение</string>
+    <string name="application_cancel">Отказ</string>
+    <string name="application_confirm">Потвърди</string>
+    <string name="application_isuninstall">Сигурни ли си, че искаш да изтриеш това приложение?</string>
 </resources>

@@ -5,9 +5,13 @@
     <string name="index_file">Fail</string>
     <string name="index_settings">Pengaturan</string>
     <string name="bt_ok">OK</string>
+    <string name="bt_uninstall">Uninstall</string>
     <string name="bt_back">Punggung</string>
     <string name="index_music">Muzik</string>
     <string name="index_image">Gambar</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Aplikasi</string>
+    <string name="application_cancel">Batal</string>
+    <string name="application_confirm">Konfirmasi</string>
+    <string name="application_isuninstall">Adakah anda pasti ingin membatalkan pemasangan aplikasi ini?</string>
 </resources>
