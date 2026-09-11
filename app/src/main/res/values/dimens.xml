@@ -29,11 +29,11 @@
     <dimen name="bottom_iv_marginStart">10dp</dimen>
     <dimen name="bottom_tv_size">25sp</dimen>
 
-    <dimen name="application_icon_height">160dp</dimen>
-    <dimen name="application_icon_width">110dp</dimen>
+    <dimen name="application_icon_height">200dp</dimen>
+    <dimen name="application_icon_width">210dp</dimen>
     <dimen name="application_icon_paddingTop">25dp</dimen>
-    <dimen name="application_image">80dp</dimen>
-    <dimen name="application_icon_textsize">15sp</dimen>
+    <dimen name="application_image">120dp</dimen>
+    <dimen name="application_icon_textsize">25sp</dimen>
     <dimen name="application_item_radius">15dp</dimen>
     <dimen name="unset_height">220dp</dimen>
     <dimen name="uninstall_padding">16dp</dimen>

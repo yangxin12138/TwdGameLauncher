@@ -26,7 +26,7 @@
         android:paddingEnd="@dimen/content_ll_padding"
         android:paddingTop="@dimen/content_ll_padding"
         android:paddingBottom="@dimen/content_ll_padding"
-        android:numColumns="4"
+        android:numColumns="3"
         android:verticalSpacing="@dimen/topLayout_spacing"
         android:horizontalSpacing="@dimen/topLayout_spacing"
         android:stretchMode="columnWidth"

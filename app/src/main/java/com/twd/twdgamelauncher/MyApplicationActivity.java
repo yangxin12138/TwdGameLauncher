@@ -32,6 +32,7 @@ public class MyApplicationActivity extends AppCompatActivity {
         add("com.twd.facebook");
         add("com.twd.tiktok");
         add("com.example.bbcnews");
+        add("com.chucklefish.stardewvalley");
     }};
     private PackageUiRefreshReceiver uiRefreshReceiver;
     // Adapter数据源

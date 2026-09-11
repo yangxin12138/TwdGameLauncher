@@ -128,11 +128,15 @@
 
             <TextView
                 android:id="@+id/tv_game"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
-                android:gravity="bottom"
+                android:gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
                 android:text="@string/index_game"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -165,11 +169,15 @@
 
             <TextView
                 android:id="@+id/tv_youtube"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
-                android:gravity="bottom"
+                android:gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
                 android:text="@string/index_youtube"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -207,6 +215,9 @@
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
                 android:text="@string/index_myapp"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -245,6 +256,9 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_weight="1"
                 android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
                 android:text="@string/index_music"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -282,6 +296,9 @@
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
                 android:text="@string/index_image"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -319,6 +336,9 @@
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
                 android:text="@string/index_video"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
@@ -350,11 +370,15 @@
 
             <TextView
                 android:id="@+id/tv_settings"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:layout_gravity="center_horizontal"
-                android:gravity="bottom"
+                android:gravity="bottom|center_horizontal"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
                 android:text="@string/index_settings"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
