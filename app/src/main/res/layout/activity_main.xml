@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gradient"
+    android:background="@drawable/bg"
     tools:context=".MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -26,7 +26,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:text="13:16"
-            android:textColor="@color/text_gray"
+            android:textColor="@color/white"
             android:textSize="@dimen/topLayout_tv_size"
             android:gravity="center_vertical"
             android:layout_marginStart="@dimen/topLayout_tv_marginStart"
@@ -77,7 +77,7 @@
                 android:layout_gravity="center_vertical"
                 android:text="%59"
                 android:textSize="@dimen/battery_num_size"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
             <ImageView
                 android:id="@+id/im_charging"
@@ -129,7 +129,8 @@
                     android:layout_height="match_parent"
                     android:scaleType="fitXY"
                     android:src="@drawable/game"
-                    android:padding="1dp"/>
+                    android:paddingStart="20dp"
+                    android:paddingEnd="16dp"/>
             </FrameLayout>
 
             <TextView
@@ -140,7 +141,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_game"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -183,7 +184,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_youtube"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -226,7 +227,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_settings"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -270,7 +271,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_music"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -313,7 +314,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_image"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -354,7 +355,7 @@
                 android:layout_gravity="center_horizontal"
                 android:gravity="bottom"
                 android:text="@string/index_video"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
 
@@ -378,7 +379,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/bt_ok"
                 android:layout_marginStart="@dimen/bottom_tv_marginStart"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/bottom_tv_size"/>
 
             <ImageView
@@ -392,7 +393,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/bt_back"
                 android:layout_marginStart="@dimen/bottom_tv_marginStart"
-                android:textColor="@color/text_gray"
+                android:textColor="@color/white"
                 android:textSize="@dimen/bottom_tv_size"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
