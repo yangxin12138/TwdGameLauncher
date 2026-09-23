@@ -23,26 +23,38 @@
 
         <TextView
             android:id="@+id/tv_time"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:text="13:16"
             android:textColor="@color/white"
             android:textSize="@dimen/topLayout_tv_size"
             android:gravity="center_vertical"
             android:layout_marginStart="@dimen/topLayout_tv_marginStart"
-            app:layout_constraintEnd_toStartOf="@+id/rt_linearlayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:text="2026/09/23"
+            android:textColor="@color/white"
+            android:textSize="@dimen/topLayout_tv_size"
+            android:gravity="center_vertical"
+            android:layout_marginStart="@dimen/topLayout_tv_marginStart"
+            app:layout_constraintStart_toEndOf="@+id/tv_time"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintWidth_percent="0.3"
-            android:autoSizeTextType="uniform"/>
+            app:layout_constraintWidth_percent="0.3" />
 
         <LinearLayout
             android:id="@+id/rt_linearlayout"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:gravity="end|center_vertical"
-            app:layout_constraintStart_toEndOf="@+id/tv_time"
-            app:layout_constraintWidth_percent="0.69"
+            app:layout_constraintStart_toEndOf="@+id/tv_date"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             android:orientation="horizontal"

@@ -57,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
+    TextView tv_date;
     private Handler timerHandler = new Handler();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,6 +100,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_settings, im_settings,tv_settings, R.drawable.settings_normal, R.drawable.settings_focus);
 
         tv_time = findViewById(R.id.tv_time);
+        tv_date = findViewById(R.id.tv_date);
         ll_game.requestFocus();
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
@@ -214,30 +216,23 @@ public class MainActivity extends AppCompatActivity {
     };
 
     private void getSystemTime(){
-        //获取当前时间和日期
         Calendar calendar = Calendar.getInstance();
         Date currentDate = calendar.getTime();
 
+        Locale locale = Locale.getDefault();
+        String weekPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "E");
+        String dayOfWeek = new SimpleDateFormat(weekPattern, locale).format(currentDate);
 
-        //设置日期的格式
-        TimeZone timeZone = calendar.getTimeZone();
-        DateFormat dateFormat;
-        if ("Asia/Shanghai".equals(timeZone.getID())){
-            dateFormat = new SimpleDateFormat("yyyy/MM/dd");
-        }else {
-            dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-        }
-        String formatterDate = dateFormat.format(currentDate);
-
-        String dayOfWeek = new SimpleDateFormat("EEEE", Locale.getDefault()).format(currentDate);
-        formatterDate = dayOfWeek+"\n"+formatterDate;
+        String datePattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "yMd");
+        String formatterDate = new SimpleDateFormat(datePattern, locale).format(currentDate);
+        formatterDate = formatterDate + " "+ dayOfWeek;
 
         String timeFormatString = Utils.getTimeFormat(this);
-        //设置时间的格式
-        DateFormat timeFormat = new SimpleDateFormat(timeFormatString);
+        DateFormat timeFormat = new SimpleDateFormat(timeFormatString, locale);
         String formatterTime = timeFormat.format(currentDate);
 
         tv_time.setText(formatterTime);
+        tv_date.setText(formatterDate);
     }
     private int getBatteryLevel() {
         Intent batteryIntent = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
