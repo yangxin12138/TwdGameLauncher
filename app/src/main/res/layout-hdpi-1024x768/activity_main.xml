@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg4"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.08"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/topLayout_marginTop"
+        android:paddingStart="@dimen/topLayout_paddingStart"
+        android:paddingEnd="@dimen/topLayout_paddingEnd">
+
+        <TextView
+            android:id="@+id/tv_time"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:text="13:16"
+            android:textColor="@color/white"
+            android:textSize="@dimen/topLayout_tv_size"
+            android:gravity="center_vertical"
+            android:layout_marginStart="@dimen/topLayout_tv_marginStart"
+            app:layout_constraintEnd_toStartOf="@+id/rt_linearlayout"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintWidth_percent="0.3"
+            android:autoSizeTextType="uniform"/>
+
+        <LinearLayout
+            android:id="@+id/rt_linearlayout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:gravity="end|center_vertical"
+            app:layout_constraintStart_toEndOf="@+id/tv_time"
+            app:layout_constraintWidth_percent="0.69"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:orientation="horizontal"
+            android:spacing="@dimen/topLayout_spacing">
+
+            <ImageView
+                android:id="@+id/im_sdcard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_sdcard"/>
+
+            <ImageView
+                android:id="@+id/im_wifi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_wifi"
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
+
+            <ImageView
+                android:id="@+id/im_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_battery_full"
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
+            <TextView
+                android:id="@+id/tv_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="%59"
+                android:textSize="@dimen/battery_num_size"
+                android:textColor="@color/white"
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
+            <ImageView
+                android:id="@+id/im_charging"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:src="@drawable/ic_charging"
+                android:layout_marginStart="@dimen/topLayout_iv_marginStart"/>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/topLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/content_ll_padding"
+        android:paddingTop="0dp"
+        android:paddingEnd="@dimen/content_ll_padding">
+
+        <LinearLayout
+            android:id="@+id/ll_game"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusRight="@id/ll_youtube"
+            android:nextFocusDown="@id/ll_music"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_game"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/game_normal" />
+
+            <TextView
+                android:id="@+id/tv_game"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_game"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_youtube"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusLeft="@id/ll_game"
+            android:nextFocusRight="@id/ll_myapp"
+            android:nextFocusDown="@id/ll_image"
+            app:layout_constraintStart_toEndOf="@+id/ll_game"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_youtube"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/youtube_normal" />
+
+            <TextView
+                android:id="@+id/tv_youtube"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_youtube"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_myapp"
+            android:layout_width="@dimen/content_ll_width"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside"
+            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusRight="@id/ll_music"
+            android:nextFocusDown="@id/ll_settings"
+            app:layout_constraintStart_toEndOf="@+id/ll_youtube"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_myapp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/myapp_normal" />
+
+            <TextView
+                android:id="@+id/tv_myapp"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_myapp"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_music"
+            android:layout_width="@dimen/content_second_ll_width"
+            android:layout_height="@dimen/content_second_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:nextFocusLeft="@id/ll_myapp"
+            android:nextFocusRight="@id/ll_image"
+            android:nextFocusUp="@id/ll_game"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:id="@+id/im_music"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:duplicateParentState="true"
+                android:scaleType="fitXY"
+                android:src="@drawable/music_normal" />
+
+            <TextView
+                android:id="@+id/tv_music"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_weight="1"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_music"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_image"
+            android:layout_width="@dimen/content_second_ll_width"
+            android:layout_height="@dimen/content_second_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_youtube"
+            android:nextFocusLeft="@id/ll_music"
+            android:nextFocusRight="@id/ll_video"
+            app:layout_constraintStart_toEndOf="@+id/ll_music"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_image"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/image_normal" />
+
+            <TextView
+                android:id="@+id/tv_image"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_image"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_video"
+            android:layout_width="@dimen/content_second_ll_width"
+            android:layout_height="@dimen/content_second_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_youtube"
+            android:nextFocusLeft="@id/ll_image"
+            android:nextFocusRight="@id/ll_settings"
+            app:layout_constraintStart_toEndOf="@+id/ll_image"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_video"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/video_normal" />
+
+            <TextView
+                android:id="@+id/tv_video"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_video"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/ll_settings"
+            android:layout_width="@dimen/content_second_ll_width"
+            android:layout_height="@dimen/content_second_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusLeft="@id/ll_video"
+            android:nextFocusUp="@id/ll_myapp"
+            app:layout_constraintStart_toEndOf="@+id/ll_video"
+            app:layout_constraintTop_toBottomOf="@+id/ll_youtube">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_settings"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/settings_normal" />
+
+            <TextView
+                android:id="@+id/tv_settings"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_settings"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/bottom_marginTop"
+            android:paddingEnd="@dimen/bottom_marginTop"
+            android:gravity="end|center_vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@+id/ll_music">
+
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:src="@drawable/tip_ok"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_ok"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size"/>
+
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:layout_marginStart="@dimen/bottom_iv_marginStart"
+                android:src="@drawable/tip_back"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_back"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
