@@ -9,7 +9,7 @@
     <dimen name="topLayout_spacing">10dp</dimen>
     <dimen name="topLayout_iv_marginStart">15dp</dimen>
 
-    <!--for 640x480 160dpi-->
+    <!--for 720x720 160dpi-->
     <dimen name="content_ll_padding">10dp</dimen>
     <dimen name="content_ll_width">190dp</dimen>
     <dimen name="content_ll_height">180dp</dimen>
