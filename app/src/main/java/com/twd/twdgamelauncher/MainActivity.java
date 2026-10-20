@@ -53,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
     private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
+    private TextView tv_game,tv_youtube,tv_music,tv_video,tv_image,tv_settings;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
     TextView tv_time;
@@ -82,13 +83,20 @@ public class MainActivity extends AppCompatActivity {
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
 
+        tv_video = findViewById(R.id.tv_video);
+        tv_image = findViewById(R.id.tv_image);
+        tv_game = findViewById(R.id.tv_game);
+        tv_youtube = findViewById(R.id.tv_youtube);
+        tv_music = findViewById(R.id.tv_music);
+        tv_settings = findViewById(R.id.tv_settings);
+
         // 统一绑定焦点监听
-        setFocusListener(ll_game, im_game, R.drawable.game_normal, R.drawable.game_focus);
-        setFocusListener(ll_youtube, im_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
-        setFocusListener(ll_music, im_music, R.drawable.music_normal, R.drawable.music_focus);
-        setFocusListener(ll_video, im_video, R.drawable.video_normal, R.drawable.video_focus);
-        setFocusListener(ll_image, im_image, R.drawable.image_normal, R.drawable.image_focus);
-        setFocusListener(ll_settings, im_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_game, im_game, tv_game,R.drawable.game_normal, R.drawable.game_focus);
+        setFocusListener(ll_youtube, im_youtube,tv_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
+        setFocusListener(ll_music, im_music,tv_music, R.drawable.music_normal, R.drawable.music_focus);
+        setFocusListener(ll_video, im_video, tv_video,R.drawable.video_normal, R.drawable.video_focus);
+        setFocusListener(ll_image, im_image, tv_image,R.drawable.image_normal, R.drawable.image_focus);
+        setFocusListener(ll_settings, im_settings, tv_settings,R.drawable.settings_normal, R.drawable.settings_focus);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -171,14 +179,16 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void setFocusListener(View layout, ImageView iv, int normalRes, int focusRes){
+    private void setFocusListener(View layout, ImageView iv,TextView tv, int normalRes, int focusRes){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
                 layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
                 iv.setImageResource(focusRes);
+                tv.setSelected(true);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
                 iv.setImageResource(normalRes);
+                tv.setSelected(false);
             }
         });
     }
