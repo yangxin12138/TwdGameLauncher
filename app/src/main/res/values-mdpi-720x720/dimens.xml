@@ -10,15 +10,15 @@
     <dimen name="topLayout_iv_marginStart">15dp</dimen>
 
     <dimen name="content_ll_padding">10dp</dimen>
-    <dimen name="content_ll_width">175dp</dimen>
+    <dimen name="content_ll_width">183dp</dimen>
     <dimen name="content_ll_height">160dp</dimen>
-    <dimen name="content_ll_marginStart">115dp</dimen>
-    <dimen name="content_llinside_marginStart">120dp</dimen>
-    <dimen name="content_ll_marginTop">58dp</dimen>
-    <dimen name="content_ll_second_marginTop">15dp</dimen>
+    <dimen name="content_ll_marginStart">45dp</dimen>
+    <dimen name="content_llinside_marginStart">40dp</dimen>
+    <dimen name="content_ll_marginTop">38dp</dimen>
+    <dimen name="content_ll_second_marginTop">30dp</dimen>
     <dimen name="content_ll_tv_size">26sp</dimen>
 
-    <dimen name="bottom_marginTop">50dp</dimen>
+    <dimen name="bottom_marginTop">30dp</dimen>
     <dimen name="bottom_iv_width">40dp</dimen>
     <dimen name="bottom_tv_marginStart">5dp</dimen>
     <dimen name="bottom_iv_marginStart">10dp</dimen>

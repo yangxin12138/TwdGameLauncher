@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
@@ -44,14 +45,9 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MainActivity";
     private SoundHelper soundHelper;
 
-    LinearLayout ll_game;
-    LinearLayout ll_youtube;
-    LinearLayout ll_music;
-    LinearLayout ll_video;
-    LinearLayout ll_image;
-    LinearLayout ll_settings;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
+
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_online,im_download;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -68,30 +64,27 @@ public class MainActivity extends AppCompatActivity {
     private void initView(){
         soundHelper = SoundHelper.getInstance(this);
 
-        ll_game = findViewById(R.id.ll_game);
-        ll_youtube = findViewById(R.id.ll_youtube);
-        ll_music = findViewById(R.id.ll_music);
-        ll_video = findViewById(R.id.ll_video);
-        ll_image = findViewById(R.id.ll_image);
-        ll_settings = findViewById(R.id.ll_settings);
-
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
         im_game = findViewById(R.id.im_game);
         im_youtube = findViewById(R.id.im_youtube);
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
+        im_online = findViewById(R.id.im_online);
+        im_download = findViewById(R.id.im_download);
 
         // 统一绑定焦点监听
-        setFocusListener(ll_game);
-        setFocusListener(ll_youtube);
-        setFocusListener(ll_music);
-        setFocusListener(ll_video);
-        setFocusListener(ll_image);
-        setFocusListener(ll_settings);
+        setFocusListener(im_video);
+        setFocusListener(im_image);
+        setFocusListener(im_game);
+        setFocusListener(im_youtube);
+        setFocusListener(im_music);
+        setFocusListener(im_settings);
+        setFocusListener(im_online);
+        setFocusListener(im_download);
 
         tv_time = findViewById(R.id.tv_time);
-        ll_game.requestFocus();
+        im_game.requestFocus();
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
         ivBattery = findViewById(R.id.im_battery);
@@ -114,7 +107,19 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "应用不存在" , Toast.LENGTH_LONG).show();
         }
     }
-
+    private void openAppByPkg(String packageName) {
+        PackageManager pm = getPackageManager();
+        Intent intent = pm.getLaunchIntentForPackage(packageName);
+        if (intent == null) {
+            Toast.makeText(this, "应用不存在", Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "启动失败", e);
+        }
+    }
 
     @SuppressLint("MissingSuperCall")
     @Override
@@ -143,29 +148,35 @@ public class MainActivity extends AppCompatActivity {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (ll_settings.hasFocus()) {
+                if (im_settings.hasFocus()) {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
                     return true; // 设置
-                } else if (ll_game.hasFocus()) {
+                } else if (im_game.hasFocus()) {
                     openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
                     return true; // 本地游戏
-                } else if (ll_youtube.hasFocus()) {
+                } else if (im_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                }else if (ll_music.hasFocus()) {
+                }else if (im_music.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Music");
                     return true; // 音乐
-                }else if (ll_image.hasFocus()) {
+                }else if (im_image.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Picture");
                     return true; // 图片
-                }
-                else if (ll_video.hasFocus()) {
+                }else if (im_video.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
+                }else if (im_online.hasFocus()) {
+                    openAppByPkg("org.arcadelobby.app");
+                    return true; // 联机对抗
+                }else if (im_download.hasFocus()) {
+                    openAppByPkg("org.downloadcenter.app");
+                    return true; // 下载中心
                 }
+
         }
         return super.onKeyDown(keyCode, event);
     }
