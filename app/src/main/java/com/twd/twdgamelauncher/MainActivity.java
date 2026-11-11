@@ -43,11 +43,10 @@ import java.util.TimeZone;
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
-    private SoundHelper soundHelper;
 
 
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_online,im_download;
+    private ImageView im_game, im_other, im_music, im_video, im_image, im_settings, im_online,im_download;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -62,12 +61,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        soundHelper = SoundHelper.getInstance(this);
 
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
         im_game = findViewById(R.id.im_game);
-        im_youtube = findViewById(R.id.im_youtube);
+        im_other = findViewById(R.id.im_other);
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
         im_online = findViewById(R.id.im_online);
@@ -77,14 +75,14 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(im_video);
         setFocusListener(im_image);
         setFocusListener(im_game);
-        setFocusListener(im_youtube);
+        setFocusListener(im_other);
         setFocusListener(im_music);
         setFocusListener(im_settings);
         setFocusListener(im_online);
         setFocusListener(im_download);
+        im_game.requestFocus();
 
         tv_time = findViewById(R.id.tv_time);
-        im_game.requestFocus();
         ivSdCard = findViewById(R.id.im_sdcard);
         ivWifi = findViewById(R.id.im_wifi);
         ivBattery = findViewById(R.id.im_battery);
@@ -154,9 +152,10 @@ public class MainActivity extends AppCompatActivity {
                 } else if (im_game.hasFocus()) {
                     openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
                     return true; // 本地游戏
-                } else if (im_youtube.hasFocus()) {
-                    openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
-                    return true; // youtube
+                } else if (im_other.hasFocus()) {
+                    Intent intent = new Intent(this,OtherAppActivity.class);
+                    startActivity(intent);
+                    return true; //other app
                 }else if (im_music.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Music");
@@ -170,9 +169,17 @@ public class MainActivity extends AppCompatActivity {
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
                 }else if (im_online.hasFocus()) {
+                    if (!isWifiConnected(this)) {
+                        openWifi();
+                        return true;
+                    }
                     openAppByPkg("org.arcadelobby.app");
                     return true; // 联机对抗
                 }else if (im_download.hasFocus()) {
+                    if (!isWifiConnected(this)) {
+                        openWifi();
+                        return true;
+                    }
                     openAppByPkg("org.downloadcenter.app");
                     return true; // 下载中心
                 }
@@ -181,11 +188,10 @@ public class MainActivity extends AppCompatActivity {
         return super.onKeyDown(keyCode, event);
     }
 
-
     private void setFocusListener(View layout){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
-                layout.animate().scaleX(1.3f).scaleY(1.3f).setDuration(180).start();
+                layout.animate().scaleX(1.2f).scaleY(1.2f).setDuration(180).start();
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
             }
@@ -279,4 +285,26 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    /**
+     * 判断当前是否已连接 WiFi
+     */
+    private boolean isWifiConnected(Context context) {
+        if (context == null) return false;
+
+        ConnectivityManager connManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connManager != null) {
+            NetworkInfo networkInfo = connManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
+            if (networkInfo != null && networkInfo.isConnected()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void openWifi(){
+        Intent intent = new Intent();
+        intent.setComponent(new ComponentName("com.android.settings", "com.android.settings.wifi.WifiSettings"));
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+    }
 }

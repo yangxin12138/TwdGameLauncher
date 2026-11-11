@@ -161,7 +161,7 @@
             android:src="@drawable/video"
             android:nextFocusLeft="@id/im_image"
             android:nextFocusRight="@id/im_online"
-            android:nextFocusDown="@id/im_youtube"
+            android:nextFocusDown="@id/im_other"
             app:layout_constraintStart_toEndOf="@+id/im_image"
             app:layout_constraintTop_toTopOf="parent"/>
 
@@ -211,11 +211,11 @@
             android:src="@drawable/music"
             android:nextFocusUp="@id/im_image"
             android:nextFocusLeft="@id/im_download"
-            android:nextFocusRight="@id/im_youtube"
+            android:nextFocusRight="@id/im_other"
             app:layout_constraintStart_toEndOf="@+id/im_download"
             app:layout_constraintTop_toBottomOf="@+id/im_game"/>
         <ImageView
-            android:id="@+id/im_youtube"
+            android:id="@+id/im_other"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_llinside_marginStart"
@@ -226,7 +226,7 @@
             android:nextFocusLeft="@id/im_music"
             android:nextFocusUp="@id/im_video"
             android:scaleType="fitXY"
-            android:src="@drawable/youtube"
+            android:src="@drawable/othter"
             app:layout_constraintStart_toEndOf="@+id/im_music"
             app:layout_constraintTop_toBottomOf="@+id/im_game" />
 

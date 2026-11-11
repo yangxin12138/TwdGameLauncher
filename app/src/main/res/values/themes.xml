@@ -5,5 +5,7 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.TwdGameLauncher" parent="Base.Theme.TwdGameLauncher" />
+    <style name="Theme.TwdGameLauncher" parent="Base.Theme.TwdGameLauncher" >
+        <item name="android:windowBackground">@color/slap_color</item>
+    </style>
 </resources>
