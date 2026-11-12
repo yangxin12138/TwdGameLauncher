@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">کھیل</string>
+    <string name="index_game">گیمز</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">فائلیں</string>
     <string name="index_settings">ترتیبات</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Back</string>
     <string name="index_music">موسیقی</string>
-    <string name="index_image">تصویر</string>
+    <string name="index_image">تصاویر</string>
     <string name="index_video">ویڈیو</string>
+    <string name="index_online">آن لائن جنگی لابی</string>
+    <string name="index_download">ڈاؤن لوڈ مرکز</string>
+    <string name="index_other">دیگر ایپس</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">وائرلیس کاسٹ</string>
 </resources>

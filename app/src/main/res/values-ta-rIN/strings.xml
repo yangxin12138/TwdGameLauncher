@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">விளையாட்டு</string>
+    <string name="index_game">விளையாட்டுகள்</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">கோப்புகள்</string>
     <string name="index_settings">அமைப்புகள்</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Back</string>
     <string name="index_music">இசை</string>
-    <string name="index_image">படம்</string>
+    <string name="index_image">படங்கள்</string>
     <string name="index_video">வீடியோ</string>
+    <string name="index_online">ஆன்லைன் போர் லாபி</string>
+    <string name="index_download">பதிவிறக்க மையம்</string>
+    <string name="index_other">மற்ற பயன்பாடுகள்</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">காஸ்ட் திரை</string>
 </resources>

@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Joc</string>
+    <string name="index_game">JOCURI</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Fișiere</string>
-    <string name="index_settings">Setări</string>
+    <string name="index_settings">SETĂRI</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Înapoi</string>
-    <string name="index_music">Muzica</string>
-    <string name="index_image">Imagine</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUZICĂ</string>
+    <string name="index_image">IMAGINI</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">LOBBY ONLINE</string>
+    <string name="index_download">DESCĂRCĂRI</string>
+    <string name="index_other">ALTE APLICAȚII</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">TRANSMITERE</string>
 </resources>

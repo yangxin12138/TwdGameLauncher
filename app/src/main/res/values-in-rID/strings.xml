@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Game</string>
+    <string name="index_game">GAME</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Files</string>
-    <string name="index_settings">Pengaturan</string>
+    <string name="index_settings">PENGATURAN</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Kembali</string>
-    <string name="index_music">Musik</string>
-    <string name="index_image">Gambar</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUSIK</string>
+    <string name="index_image">GAMBAR</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">LOBI DARING</string>
+    <string name="index_download">PUSAT UNDUHAN</string>
+    <string name="index_other">APLIKASI LAIN</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">SIARAN NIRKABEL</string>
 </resources>

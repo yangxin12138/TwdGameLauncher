@@ -9,5 +9,12 @@
     <string name="index_music">音乐</string>
     <string name="index_image">图片</string>
     <string name="index_video">视频</string>
+    <string name="index_online">网络对战平台</string>
+    <string name="index_download">下载中心</string>
+    <string name="index_other">其他应用</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">无线投屏</string>
 
 </resources>

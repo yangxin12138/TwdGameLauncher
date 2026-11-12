@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Hra</string>
+    <string name="index_game">HRY</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Soubory</string>
-    <string name="index_settings">Nastavení</string>
+    <string name="index_settings">NASTAVENÍ</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Zpět</string>
-    <string name="index_music">Hudba</string>
-    <string name="index_image">Obrázek</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">HUDBA</string>
+    <string name="index_image">OBRÁZKY</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">LOBBY ONLINE BOJŮ</string>
+    <string name="index_download">CENTRUM STAHOVÁNÍ</string>
+    <string name="index_other">DALŠÍ APLIKACE</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">BEZDRÁTOVÉ VYSÍLÁNÍ</string>
 </resources>

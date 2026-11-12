@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Trò chơi</string>
+    <string name="index_game">TRÒ CHƠI</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Tài liệu</string>
-    <string name="index_settings">Cài đặt</string>
+    <string name="index_settings">CÀI ĐẶT</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Trở về</string>
-    <string name="index_music">Nhạc</string>
-    <string name="index_image">Hình ảnh</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">NHẠC</string>
+    <string name="index_image">HÌNH ẢNH</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">SẢNH ĐẤU MẠNG</string>
+    <string name="index_download">TẢI XUỐNG</string>
+    <string name="index_other">ỨNG DỤNG KHÁC</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">TRUYỀN KHÔNG DÂY</string>
 </resources>

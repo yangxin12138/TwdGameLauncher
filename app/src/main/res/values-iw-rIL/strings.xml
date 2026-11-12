@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">משחק</string>
+    <string name="index_game">משחקים</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">קבצים</string>
     <string name="index_settings">הגדרות</string>
     <string name="bt_ok">בסדר.</string>
     <string name="bt_back">חזרה</string>
     <string name="index_music">מוזיקה</string>
-    <string name="index_image">תמונה</string>
+    <string name="index_image">תמונות</string>
     <string name="index_video">וידאו</string>
+    <string name="index_online">לובי קרבות מקוון</string>
+    <string name="index_download">מרכז הורדות</string>
+    <string name="index_other">אפליקציות נוספות</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">שידור אלחוטי</string>
 </resources>

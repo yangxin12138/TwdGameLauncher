@@ -9,28 +9,20 @@ import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.BatteryManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.twd.twdgamelauncher.utils.SoundHelper;
 import com.twd.twdgamelauncher.utils.SystemStatusManager;
-import com.twd.twdgamelauncher.utils.TimeUpdateManager;
 import com.twd.twdgamelauncher.utils.Utils;
 
 import java.text.DateFormat;
@@ -46,7 +38,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-    private ImageView im_game, im_other, im_music, im_video, im_image, im_settings, im_online,im_download;
+    private LinearLayout ll_game, ll_other, ll_music, ll_video, ll_image, ll_settings, ll_online,ll_download;
+    private TextView tv_game, tv_other, tv_music, tv_video, tv_image, tv_settings, tv_online,tv_download;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -62,25 +55,34 @@ public class MainActivity extends AppCompatActivity {
 
     private void initView(){
 
-        im_video = findViewById(R.id.im_video);
-        im_image = findViewById(R.id.im_image);
-        im_game = findViewById(R.id.im_game);
-        im_other = findViewById(R.id.im_other);
-        im_music = findViewById(R.id.im_music);
-        im_settings = findViewById(R.id.im_settings);
-        im_online = findViewById(R.id.im_online);
-        im_download = findViewById(R.id.im_download);
+        ll_video = findViewById(R.id.ll_video);
+        ll_image = findViewById(R.id.ll_image);
+        ll_game = findViewById(R.id.ll_game);
+        ll_other = findViewById(R.id.ll_other);
+        ll_music = findViewById(R.id.ll_music);
+        ll_settings = findViewById(R.id.ll_settings);
+        ll_online = findViewById(R.id.ll_online);
+        ll_download = findViewById(R.id.ll_download);
+
+        tv_game = findViewById(R.id.tv_game);
+        tv_settings = findViewById(R.id.tv_settings);
+        tv_image = findViewById(R.id.tv_image);
+        tv_music = findViewById(R.id.tv_music);
+        tv_video = findViewById(R.id.tv_video);
+        tv_other = findViewById(R.id.tv_other);
+        tv_online = findViewById(R.id.tv_online);
+        tv_download = findViewById(R.id.tv_download);
 
         // 统一绑定焦点监听
-        setFocusListener(im_video);
-        setFocusListener(im_image);
-        setFocusListener(im_game);
-        setFocusListener(im_other);
-        setFocusListener(im_music);
-        setFocusListener(im_settings);
-        setFocusListener(im_online);
-        setFocusListener(im_download);
-        im_game.requestFocus();
+        setFocusListener(ll_video,tv_video);
+        setFocusListener(ll_image,tv_image);
+        setFocusListener(ll_game,tv_game);
+        setFocusListener(ll_other,tv_other);
+        setFocusListener(ll_music,tv_music);
+        setFocusListener(ll_settings,tv_settings);
+        setFocusListener(ll_online,tv_online);
+        setFocusListener(ll_download,tv_download);
+        ll_game.requestFocus();
 
         tv_time = findViewById(R.id.tv_time);
         ivSdCard = findViewById(R.id.im_sdcard);
@@ -146,36 +148,36 @@ public class MainActivity extends AppCompatActivity {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (im_settings.hasFocus()) {
+                if (ll_settings.hasFocus()) {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
                     return true; // 设置
-                } else if (im_game.hasFocus()) {
+                } else if (ll_game.hasFocus()) {
                     openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
                     return true; // 本地游戏
-                } else if (im_other.hasFocus()) {
+                } else if (ll_other.hasFocus()) {
                     Intent intent = new Intent(this,OtherAppActivity.class);
                     startActivity(intent);
                     return true; //other app
-                }else if (im_music.hasFocus()) {
+                }else if (ll_music.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Music");
                     return true; // 音乐
-                }else if (im_image.hasFocus()) {
+                }else if (ll_image.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Picture");
                     return true; // 图片
-                }else if (im_video.hasFocus()) {
+                }else if (ll_video.hasFocus()) {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
-                }else if (im_online.hasFocus()) {
+                }else if (ll_online.hasFocus()) {
                     if (!isWifiConnected(this)) {
                         openWifi();
                         return true;
                     }
                     openAppByPkg("org.arcadelobby.app");
                     return true; // 联机对抗
-                }else if (im_download.hasFocus()) {
+                }else if (ll_download.hasFocus()) {
                     if (!isWifiConnected(this)) {
                         openWifi();
                         return true;
@@ -188,12 +190,14 @@ public class MainActivity extends AppCompatActivity {
         return super.onKeyDown(keyCode, event);
     }
 
-    private void setFocusListener(View layout){
+    private void setFocusListener(View layout,TextView tv){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
                 layout.animate().scaleX(1.2f).scaleY(1.2f).setDuration(180).start();
+                tv.setSelected(true);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
+                tv.setSelected(false);
             }
         });
     }

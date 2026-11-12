@@ -3,10 +3,17 @@
     <string name="index_game">遊戲</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">文檔</string>
-    <string name="index_settings">設置</string>
+    <string name="index_settings">設定</string>
     <string name="bt_ok">確認</string>
     <string name="bt_back">返回</string>
     <string name="index_music">音樂</string>
     <string name="index_image">圖片</string>
-    <string name="index_video">視頻</string>
+    <string name="index_video">影片</string>
+    <string name="index_online">網路對戰平台</string>
+    <string name="index_download">下載中心</string>
+    <string name="index_other">其他應用</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">無線投屏</string>
 </resources>

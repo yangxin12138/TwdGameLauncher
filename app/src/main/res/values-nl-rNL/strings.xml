@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Spel</string>
+    <string name="index_game">GAMES</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Bestanden</string>
-    <string name="index_settings">Instellingen</string>
+    <string name="index_settings">INSTELLINGEN</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Terug</string>
-    <string name="index_music">Muziek</string>
-    <string name="index_image">Afbeelding</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUZIEK</string>
+    <string name="index_image">AFBEELDINGEN</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">ONLINE LOBBY</string>
+    <string name="index_download">DOWNLOADCENTRUM</string>
+    <string name="index_other">ANDERE APPS</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">DRAADLOOS CASTEN</string>
 </resources>

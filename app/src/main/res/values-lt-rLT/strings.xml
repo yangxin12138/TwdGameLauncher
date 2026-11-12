@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Žaidimas</string>
+    <string name="index_game">ŽAIDIMAI</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Failai</string>
-    <string name="index_settings">Nustatymai</string>
+    <string name="index_settings">NUSTATYMAI</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Atgal</string>
-    <string name="index_music">Muzika</string>
-    <string name="index_image">Paveiksliukas</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUZIKA</string>
+    <string name="index_image">PAVEIKSLĖLIAI</string>
+    <string name="index_video">VAIZDO ĮRAŠAI</string>
+    <string name="index_online">ONLINE LOBI</string>
+    <string name="index_download">ATSISIUNTIMAI</string>
+    <string name="index_other">KITOS PROGRAMOS</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">WI-FI TRANSLIACIJA</string>
 </resources>

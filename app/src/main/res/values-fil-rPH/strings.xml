@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Laro</string>
+    <string name="index_game">GAMES</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Mga file</string>
     <string name="index_settings">Mga Setting</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Bumalik</string>
-    <string name="index_music">Mga kanta</string>
-    <string name="index_image">Image</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUSIC</string>
+    <string name="index_image">PICUTRES</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">ONLINE BATTLE LOBBY</string>
+    <string name="index_download">DOWNLOAD CENTER</string>
+    <string name="index_other">OTHER APPS</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">CAST SCREEN</string>
 </resources>

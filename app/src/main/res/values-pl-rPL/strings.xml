@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Gra</string>
+    <string name="index_game">GRY</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Pliki</string>
-    <string name="index_settings">Ustawienia</string>
+    <string name="index_settings">USTAWIENIA</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Tylne</string>
-    <string name="index_music">Muzyka</string>
-    <string name="index_image">Obraz</string>
-    <string name="index_video">Wideo</string>
+    <string name="index_music">MUZYKA</string>
+    <string name="index_image">ZDJĘCIA</string>
+    <string name="index_video">WIDEO</string>
+    <string name="index_online">LOBBY ONLINE</string>
+    <string name="index_download">CENTRUM POBIERANIA</string>
+    <string name="index_other">INNE APLIKACJE</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">TRANSMISJA WI-FI</string>
 </resources>

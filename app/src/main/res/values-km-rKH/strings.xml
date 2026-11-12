@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">ល្បែង</string>
+    <string name="index_game">ហ្គេម</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">ឯកសារ</string>
     <string name="index_settings">ការកំណត់</string>
@@ -9,4 +9,11 @@
     <string name="index_music">តន្ត្រី</string>
     <string name="index_image">រូបភាព</string>
     <string name="index_video">វីដេអូ</string>
+    <string name="index_online">បន្ទប់អនឡាញ</string>
+    <string name="index_download">មជ្ឈមណ្ឌលដោនឡូដ</string>
+    <string name="index_other">កម្មវិធីផ្សេង</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">ការចាក់បញ្ចាំងឥតខ្សែ</string>
 </resources>

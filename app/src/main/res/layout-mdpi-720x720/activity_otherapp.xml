@@ -32,149 +32,154 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <!-- 第一行 -->
-        <ImageView
-            android:id="@+id/im_youtube"
+        <LinearLayout
+            android:id="@+id/ll_youtube"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
-            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:layout_marginStart="@dimen/other_content_ll_marginStart"
+            android:layout_marginTop="@dimen/other_content_ll_marginTop"
+            android:orientation="vertical"
+            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/youtube"
-            android:nextFocusRight="@id/im_facebook"
+            android:nextFocusRight="@id/ll_facebook"
+            android:nextFocusDown="@id/ll_CastScreen"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/im_facebook"
+            <ImageView
+                android:id="@+id/im_youtube"
+                android:layout_width="@dimen/item_icon_width"
+                android:layout_height="@dimen/item_icon_height"
+                android:scaleType="fitXY"
+                android:src="@drawable/youtube"/>
+
+            <TextView
+                android:id="@+id/tv_youtube"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_youtube"
+                android:textColor="@color/white"
+                android:textSize="@dimen/item_label_size"
+                android:singleLine="true"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_facebook"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_llinside_marginStart"
-            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:layout_marginTop="@dimen/other_content_ll_marginTop"
+            android:orientation="vertical"
+            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/facebook"
-            android:nextFocusLeft="@id/im_youtube"
-            android:nextFocusRight="@id/im_tiktok"
-            app:layout_constraintStart_toEndOf="@+id/im_youtube"
-            app:layout_constraintTop_toTopOf="parent"/>
+            android:nextFocusLeft="@id/ll_youtube"
+            android:nextFocusRight="@id/ll_tiktok"
+            android:nextFocusDown="@id/ll_CastScreen"
+            app:layout_constraintStart_toEndOf="@+id/ll_youtube"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/im_tiktok"
+            <ImageView
+                android:id="@+id/im_facebook"
+                android:layout_width="@dimen/item_icon_width"
+                android:layout_height="@dimen/item_icon_height"
+                android:scaleType="fitXY"
+                android:src="@drawable/facebook"/>
+
+            <TextView
+                android:id="@+id/tv_facebook"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_facebook"
+                android:textColor="@color/white"
+                android:textSize="@dimen/item_label_size"
+                android:singleLine="true"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_tiktok"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_llinside_marginStart"
-            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:layout_marginTop="@dimen/other_content_ll_marginTop"
+            android:orientation="vertical"
+            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/tiktok"
-            android:nextFocusLeft="@id/im_facebook"
-            app:layout_constraintStart_toEndOf="@+id/im_facebook"
-            app:layout_constraintTop_toTopOf="parent"/>
+            android:nextFocusLeft="@id/ll_facebook"
+            android:nextFocusRight="@id/ll_CastScreen"
+            android:nextFocusDown="@id/ll_CastScreen"
+            app:layout_constraintStart_toEndOf="@+id/ll_facebook"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/im_video"
+            <ImageView
+                android:id="@+id/im_tiktok"
+                android:layout_width="@dimen/item_icon_width"
+                android:layout_height="@dimen/item_icon_height"
+                android:scaleType="fitXY"
+                android:src="@drawable/tiktok"/>
+
+            <TextView
+                android:id="@+id/tv_tiktok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_tiktok"
+                android:textColor="@color/white"
+                android:textSize="@dimen/item_label_size"
+                android:singleLine="true"
+                android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_CastScreen"
             android:layout_width="@dimen/content_ll_width"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_llinside_marginStart"
-            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:layout_marginStart="@dimen/other_content_ll_marginStart"
+            android:layout_marginTop="@dimen/other_content_ll_marginStart"
+            android:orientation="vertical"
+            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:visibility="invisible"
-            android:src="@drawable/video"
-            android:nextFocusLeft="@id/im_music"
-            android:nextFocusRight="@id/im_youtube"
-            android:nextFocusDown="@id/im_online"
-            android:nextFocusUp="@id/im_facebook"
-            app:layout_constraintStart_toEndOf="@+id/im_music"
-            app:layout_constraintTop_toBottomOf="@id/im_youtube"/>
-
-        <ImageView
-            android:id="@+id/im_online"
-            android:layout_width="@dimen/online_width"
-            android:layout_height="@dimen/online_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
-            android:layout_marginTop="@dimen/content_ll_second_marginTop"
-            android:clickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/online"
-            android:visibility="invisible"
-            android:nextFocusUp="@id/im_music"
-            android:nextFocusLeft="@id/im_youtube"
-            android:nextFocusRight="@id/im_download"
+            android:nextFocusLeft="@id/ll_tiktok"
+            android:nextFocusUp="@id/ll_youtube"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/im_music"/>
+            app:layout_constraintTop_toBottomOf="@id/ll_youtube">
 
-        <ImageView
-            android:id="@+id/im_download"
-            android:layout_width="@dimen/online_width"
-            android:layout_height="@dimen/online_height"
-            android:layout_marginStart="@dimen/online_inside_margin"
-            android:layout_marginTop="@dimen/content_ll_second_marginTop"
-            android:clickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:visibility="invisible"
-            android:src="@drawable/download_center"
-            android:nextFocusUp="@id/im_youtube"
-            android:nextFocusLeft="@id/im_online"
-            app:layout_constraintStart_toEndOf="@+id/im_online"
-            app:layout_constraintTop_toBottomOf="@+id/im_music"/>
-        <ImageView
-            android:id="@+id/im_music"
-            android:layout_width="@dimen/content_ll_width"
-            android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart"
-            android:layout_marginTop="@dimen/content_ll_second_marginTop"
-            android:clickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:scaleType="fitXY"
-            android:src="@drawable/music"
-            android:visibility="invisible"
-            android:nextFocusUp="@id/im_youtube"
-            android:nextFocusLeft="@id/im_tiktok"
-            android:nextFocusRight="@id/im_video"
-            android:nextFocusDown="@drawable/online"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/im_youtube"/>
-        <ImageView
-            android:id="@+id/im_other"
-            android:layout_width="@dimen/content_ll_width"
-            android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_llinside_marginStart"
-            android:layout_marginTop="@dimen/content_ll_second_marginTop"
-            android:clickable="true"
-            android:focusable="true"
-            android:focusableInTouchMode="true"
-            android:nextFocusLeft="@id/im_video"
-            android:nextFocusUp="@id/im_tiktok"
-            android:nextFocusDown="@id/im_download"
-            android:nextFocusRight="@id/im_online"
-            android:scaleType="fitXY"
-            android:visibility="invisible"
-            android:src="@drawable/othter"
-            app:layout_constraintStart_toEndOf="@+id/im_video"
-            app:layout_constraintTop_toBottomOf="@+id/im_youtube" />
+            <ImageView
+                android:id="@+id/im_castScreen"
+                android:layout_width="@dimen/item_icon_width"
+                android:layout_height="@dimen/item_icon_height"
+                android:scaleType="fitXY"
+                android:src="@drawable/castscreen"/>
+
+            <TextView
+                android:id="@+id/tv_castscreen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_castscreen"
+                android:textColor="@color/white"
+                android:textSize="@dimen/item_label_size"
+                android:singleLine="true"
+                android:gravity="center"/>
+        </LinearLayout>
+
+
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="end|center_vertical"
             android:orientation="horizontal"
+            android:layout_marginTop="@dimen/other_bottom_marginTop"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/im_download">
+            app:layout_constraintTop_toBottomOf="@+id/ll_youtube">
 
             <ImageView
                 android:layout_width="@dimen/bottom_iv_width"

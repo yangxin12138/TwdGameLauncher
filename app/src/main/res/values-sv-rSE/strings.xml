@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Spel</string>
+    <string name="index_game">SPEL</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Filer</string>
-    <string name="index_settings">Inställningar</string>
+    <string name="index_settings">INSTÄLLNINGAR</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Tillbaka</string>
-    <string name="index_music">Musik</string>
-    <string name="index_image">Bild</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUSIK</string>
+    <string name="index_image">BILDER</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">ONLINE LOBBY</string>
+    <string name="index_download">NEDLADDNINGAR</string>
+    <string name="index_other">ANDRA APPAR</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">TRÅDLÖS CASTNING</string>
 </resources>

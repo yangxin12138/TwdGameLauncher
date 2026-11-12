@@ -1,13 +1,20 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Spiel</string>
+    <string name="index_game">SPIELE</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Dateien</string>
-    <string name="index_settings">Einstellungen</string>
+    <string name="index_settings">EINSTELLUNGEN</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Zurück</string>
-    <string name="index_music">Musik</string>
-    <string name="index_image">Bild</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUSIK</string>
+    <string name="index_image">BILDER</string>
+    <string name="index_video">VIDEOS</string>
+    <string name="index_online">ONLINE-KAMPF-LOBBY</string>
+    <string name="index_download">DOWNLOAD-CENTER</string>
+    <string name="index_other">WEITERE APPS</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">KABELLOS SPIEGELN</string>
 
 </resources>

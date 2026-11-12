@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Játék</string>
+    <string name="index_game">JÁTÉKOK</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Fájlok</string>
-    <string name="index_settings">Beállítások</string>
+    <string name="index_settings">BEÁLLÍTÁSOK</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Vissza</string>
-    <string name="index_music">Zene</string>
-    <string name="index_image">Kép</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">ZENE</string>
+    <string name="index_image">KÉPEK</string>
+    <string name="index_video">VIDEÓ</string>
+    <string name="index_online">ONLINE HARCLOBBY</string>
+    <string name="index_download">LETÖLTÉSI KÖZPONT</string>
+    <string name="index_other">TOVÁBBI APPOK</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">WI-FI VETÍTÉS</string>
 </resources>

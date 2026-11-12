@@ -6,7 +6,14 @@
     <string name="index_settings">การตั้งค่า</string>
     <string name="bt_ok">โอเค</string>
     <string name="bt_back">กลับ</string>
-    <string name="index_music">ดนตรี</string>
-    <string name="index_image">ภาพ</string>
+    <string name="index_music">เพลง</string>
+    <string name="index_image">รูปภาพ</string>
     <string name="index_video">วิดีโอ</string>
+    <string name="index_online">ล็อบบี้ต่อสู้</string>
+    <string name="index_download">ศูนย์ดาวน์โหลด</string>
+    <string name="index_other">แอปอื่นๆ</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">ฉายไร้สาย</string>
 </resources>

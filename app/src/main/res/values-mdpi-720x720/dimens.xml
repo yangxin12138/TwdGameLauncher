@@ -11,16 +11,23 @@
 
     <dimen name="content_ll_padding">10dp</dimen>
     <dimen name="content_ll_width">183dp</dimen>
-    <dimen name="content_ll_height">160dp</dimen>
+    <dimen name="content_ll_height">170dp</dimen>
+    <dimen name="item_icon_width">165dp</dimen>
+    <dimen name="item_icon_height">137dp</dimen>
+    <dimen name="item_icon_width_bottom">253dp</dimen>
     <dimen name="content_ll_marginStart">45dp</dimen>
     <dimen name="content_llinside_marginStart">40dp</dimen>
     <dimen name="content_ll_marginTop">30dp</dimen>
-    <dimen name="content_ll_second_marginTop">40dp</dimen>
+    <dimen name="content_ll_second_marginTop">20dp</dimen>
     <dimen name="content_ll_tv_size">26sp</dimen>
 
-    <dimen name="bottom_marginTop">20dp</dimen>
+    <dimen name="bottom_marginTop">15dp</dimen>
     <dimen name="bottom_iv_width">40dp</dimen>
     <dimen name="bottom_tv_marginStart">5dp</dimen>
     <dimen name="bottom_iv_marginStart">10dp</dimen>
     <dimen name="bottom_tv_size">25sp</dimen>
+
+    <dimen name="item_label_size">20sp</dimen>
+    <dimen name="other_bottom_marginTop">300dp</dimen>
+    <dimen name="other_content_ll_marginStart">50dp</dimen>
 </resources>

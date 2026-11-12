@@ -8,6 +8,8 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -15,7 +17,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class OtherAppActivity extends AppCompatActivity {
     private static final String TAG = "OtherAppActivity";
-    private ImageView im_youtube,im_facebook,im_tiktok;
+    private LinearLayout ll_youtube,ll_facebook,ll_tiktok,ll_cast;
+    private TextView tv_cast;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,14 +28,17 @@ public class OtherAppActivity extends AppCompatActivity {
     }
 
     private void initView(){
-        im_youtube = findViewById(R.id.im_youtube);
-        im_facebook = findViewById(R.id.im_facebook);
-        im_tiktok = findViewById(R.id.im_tiktok);
+        ll_youtube = findViewById(R.id.ll_youtube);
+        ll_facebook = findViewById(R.id.ll_facebook);
+        ll_tiktok = findViewById(R.id.ll_tiktok);
+        ll_cast = findViewById(R.id.ll_CastScreen);
+        tv_cast = findViewById(R.id.tv_castscreen);
 
-        setFocusListener(im_youtube);
-        setFocusListener(im_facebook);
-        setFocusListener(im_tiktok);
-        im_youtube.requestFocus();
+        setFocusListener(ll_youtube);
+        setFocusListener(ll_facebook);
+        setFocusListener(ll_tiktok);
+        setFocusListener(ll_cast);
+        ll_youtube.requestFocus();
 
     }
 
@@ -41,15 +47,18 @@ public class OtherAppActivity extends AppCompatActivity {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
                 Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (im_youtube.hasFocus()) {
+                if (ll_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
-                } else if (im_facebook.hasFocus()) {
+                } else if (ll_facebook.hasFocus()) {
                     openAppByPkg("com.twd.facebook");
                     return true; // facebook
-                } else if (im_tiktok.hasFocus()) {
+                } else if (ll_tiktok.hasFocus()) {
                     openAppByPkg("com.twd.tiktok");
                     return true; // tiktok
+                } else if (ll_cast.hasFocus()) {
+                    openAppByPkg("com.seefun.castscreen");
+                    return true; // cast
                 }
 
         }
@@ -70,8 +79,10 @@ public class OtherAppActivity extends AppCompatActivity {
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
                 layout.animate().scaleX(1.2f).scaleY(1.2f).setDuration(180).start();
+                if (layout.getId() == R.id.ll_CastScreen) tv_cast.setSelected(true);
             }else{
                 layout.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
+                if (layout.getId() == R.id.ll_CastScreen) tv_cast.setSelected(false);
             }
         });
     }

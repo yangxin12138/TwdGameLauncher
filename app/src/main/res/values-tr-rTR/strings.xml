@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Oyun</string>
+    <string name="index_game">OYUNLAR</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Dosyalar</string>
-    <string name="index_settings">Ayarlar</string>
+    <string name="index_settings">AYARLAR</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Geri</string>
-    <string name="index_music">Müzik</string>
-    <string name="index_image">Resim</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MÜZİK</string>
+    <string name="index_image">RESİMLER</string>
+    <string name="index_video">VİDEO</string>
+    <string name="index_online">ONLINE LOBİ</string>
+    <string name="index_download">İNDİRME MERKEZİ</string>
+    <string name="index_other">DİĞER UYGULAMALAR</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">KABLOSUZ YANSITMA</string>
 </resources>

@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Игра</string>
+    <string name="index_game">ИГРИ</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Файлове</string>
-    <string name="index_settings">Настройки</string>
+    <string name="index_settings">НАСТРОЙКИ</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Обратно</string>
-    <string name="index_music">Музика</string>
-    <string name="index_image">Image</string>
-    <string name="index_video">Видео</string>
+    <string name="index_music">МУЗИКА</string>
+    <string name="index_image">СНИМКИ</string>
+    <string name="index_video">ВИДЕО</string>
+    <string name="index_online">ОНЛАЙН ЛОБИ</string>
+    <string name="index_download">ИЗТЕГЛЯНЕ</string>
+    <string name="index_other">ДРУГИ ПРИЛОЖЕНИЯ</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">БЕЗЖИЧНО ПРЕДАВАНЕ</string>
 </resources>

@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Pelit</string>
+    <string name="index_game">PELIT</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Tiedostot</string>
-    <string name="index_settings">Asetukset</string>
+    <string name="index_settings">ASETUKSET</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Takaisin</string>
-    <string name="index_music">MusiiK</string>
-    <string name="index_image">Kuva</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUSIIKKI</string>
+    <string name="index_image">KUVAT</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">VERKKO-OTTELUAULA</string>
+    <string name="index_download">LATAUSKESKUS</string>
+    <string name="index_other">MUUT SOVELLUKSET</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">LANGATON LÄHETYS</string>
 </resources>

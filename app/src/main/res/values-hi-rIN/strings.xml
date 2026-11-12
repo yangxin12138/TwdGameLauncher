@@ -7,6 +7,13 @@
     <string name="bt_ok">ठीक है</string>
     <string name="bt_back">पीछे</string>
     <string name="index_music">संगीत</string>
-    <string name="index_image">छवि</string>
+    <string name="index_image">चित्र</string>
     <string name="index_video">वीडियो</string>
+    <string name="index_online">ऑनलाइन बैटल लॉबी</string>
+    <string name="index_download">डाउनलोड केंद्र</string>
+    <string name="index_other">अन्य ऐप्स</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">वायरलेस कास्ट</string>
 </resources>

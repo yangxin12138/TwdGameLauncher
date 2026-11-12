@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">Igra</string>
+    <string name="index_game">IGRE</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Datoteke</string>
     <string name="index_settings">Nastavitve</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Nazaj</string>
-    <string name="index_music">Muzyka</string>
-    <string name="index_image">Slika</string>
-    <string name="index_video">Video</string>
+    <string name="index_music">MUZIKA</string>
+    <string name="index_image">Slike</string>
+    <string name="index_video">VIDEO</string>
+    <string name="index_online">ONLINE BATTLE LOBBY</string>
+    <string name="index_download">DOWNLOAD CENTER</string>
+    <string name="index_other">DRUGE APLIKACIJE</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">CAST SCREEN</string>
 </resources>

@@ -1,12 +1,19 @@
 <resources>
     <string name="app_name">GameLauncher</string>
-    <string name="index_game">παιχνίδι</string>
+    <string name="index_game">ΠΑΙΧΝΙΔΙΑ</string>
     <string name="index_youtube">YouTube</string>
     <string name="index_file">Αρχεία</string>
-    <string name="index_settings">Ρυθμίσεις</string>
+    <string name="index_settings">ΡΥΘΜΙΣΕΙΣ</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">πίσω</string>
-    <string name="index_music">μουσική</string>
-    <string name="index_image">Εικόνα</string>
-    <string name="index_video">βίντεο</string>
+    <string name="index_music">ΜΟΥΣΙΚΗ</string>
+    <string name="index_image">ΕΙΚΟΝΕΣ</string>
+    <string name="index_video">ΒΙΝΤΕΟ</string>
+    <string name="index_online">ΛΟΜΠΙ ONLINE ΜΑΧΩΝ</string>
+    <string name="index_download">ΚΕΝΤΡΟ ΛΗΨΕΩΝ</string>
+    <string name="index_other">ΑΛΛΕΣ ΕΦΑΡΜΟΓΕΣ</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">ΑΣΥΡΜΑΤΗ ΠΡΟΒΟΛΗ</string>
 </resources>

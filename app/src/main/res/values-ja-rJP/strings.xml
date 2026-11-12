@@ -9,5 +9,12 @@
     <string name="index_music">音楽</string>
     <string name="index_image">画像</string>
     <string name="index_video">動画</string>
+    <string name="index_online">オンライン対戦ロビー</string>
+    <string name="index_download">ダウンロードセンター</string>
+    <string name="index_other">その他のアプリ</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">ワイヤレスキャスト</string>
 
 </resources>

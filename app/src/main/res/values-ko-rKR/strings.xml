@@ -8,6 +8,13 @@
     <string name="bt_back">뒤로</string>
     <string name="index_music">음악</string>
     <string name="index_image">사진</string>
-    <string name="index_video">비디오</string>
+    <string name="index_video">동영상</string>
+    <string name="index_online">온라인 대전 로비</string>
+    <string name="index_download">다운로드 센터</string>
+    <string name="index_other">기타 앱</string>
+    <string name="label_youtube">YOUTUBE</string>
+    <string name="label_facebook">FACEBOOK</string>
+    <string name="label_tiktok">TIKTOK</string>
+    <string name="label_castscreen">무선 캐스트</string>
 
 </resources>
