@@ -13,7 +13,9 @@ import android.util.Log;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -133,49 +135,37 @@ public class SystemStatusManager {
 
 
     private boolean isSdCardMounted() {
-        List<File> externalVolumes = getExternalStorageVolumes();
-        boolean isExternalSdCardMounted = false;
-
-        for (File volume : externalVolumes) {
-            if (volume == null) continue;
-
-            // 步骤2：判断该存储是否是可移除的TF卡，且已挂载、可读写
-            if (isRemovableSdCard(volume)
-                    && Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState(volume))
-                    && volume.exists()
-                    && volume.canRead()
-                    && volume.canWrite()) {
-
-                isExternalSdCardMounted = true;
-                // 步骤3：打印挂载路径和可用空间（方便调试）
-                StatFs statFs = new StatFs(volume.getAbsolutePath());
-                long availableBytes = statFs.getAvailableBytes();
-                long totalBytes = statFs.getTotalBytes();
-                Log.i(TAG, "外置TF卡已挂载 | 路径：" + volume.getAbsolutePath()
-                        + " | 可用空间：" + formatSize(availableBytes)
-                        + " | 总空间：" + formatSize(totalBytes));
-                break; // 找到一个有效TF卡即可
+        // 优先通过系统挂载表判断
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("/proc/mounts"));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // 只要挂载路径包含 sdcard1 或 sdcard2，并且不是只读的
+                if ((line.contains("/storage/sdcard1") || line.contains("/storage/sdcard2"))
+                        && !line.contains("ro,")
+                        && !line.contains("tmpfs")) {
+                    // 进一步验证可读性
+                    String[] parts = line.split(" ");
+                    if (parts.length > 1) {
+                        File mountPoint = new File(parts[1]);
+                        if (mountPoint.exists() && mountPoint.canRead() && mountPoint.canWrite()) {
+                            StatFs statFs = new StatFs(mountPoint.getAbsolutePath());
+                            Log.i(TAG, "外置TF卡已挂载 | 路径：" + mountPoint.getAbsolutePath()
+                                    + " | 可用空间：" + formatSize(statFs.getAvailableBytes())
+                                    + " | 总空间：" + formatSize(statFs.getTotalBytes()));
+                            reader.close();
+                            return true;
+                        }
+                    }
+                }
             }
+            reader.close();
+        } catch (Exception e) {
+            Log.e(TAG, "解析 /proc/mounts 失败", e);
         }
 
-        // 兼容旧设备：如果没找到可移除TF卡，再检查传统方式（避免漏判）
-        if (!isExternalSdCardMounted) {
-            File legacySdCard = Environment.getExternalStorageDirectory();
-            // 排除内置存储的特征（比如路径包含"emulated"）
-            if (legacySdCard != null
-                    && !legacySdCard.getAbsolutePath().contains("emulated")
-                    && Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState(legacySdCard))
-                    && legacySdCard.exists()
-                    && legacySdCard.canRead()) {
-                isExternalSdCardMounted = true;
-                Log.i(TAG, "传统SD卡路径已挂载 | 路径：" + legacySdCard.getAbsolutePath());
-            }
-        }
-
-        if (!isExternalSdCardMounted) {
-            Log.i(TAG, "未检测到外置TF卡（已拔出/未挂载）");
-        }
-        return isExternalSdCardMounted;
+        Log.i(TAG, "未检测到外置TF卡（已拔出/未挂载）");
+        return false;
     }
     private List<File> getExternalStorageVolumes() {
         List<File> volumes = new ArrayList<>();
