@@ -11,6 +11,7 @@ import android.net.NetworkInfo;
 import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
@@ -246,8 +247,10 @@ public class MainActivity extends AppCompatActivity {
         //设置时间的格式
         DateFormat timeFormat = new SimpleDateFormat(timeFormatString);
         String formatterTime = timeFormat.format(currentDate);
-
-        tv_time.setText(formatterTime);
+        tv_time.setText(isDesktopTimeDisplayEnabled() ? formatterTime : "");
+    }
+    private boolean isDesktopTimeDisplayEnabled() {
+        return Settings.Global.getInt(getContentResolver(), "desktop_time_display", 0) == 1;
     }
     private int getBatteryLevel() {
         Intent batteryIntent = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
