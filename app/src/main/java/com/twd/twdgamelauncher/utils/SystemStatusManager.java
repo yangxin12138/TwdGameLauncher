@@ -268,11 +268,11 @@ public class SystemStatusManager {
             }
         }
 
+        // 不再显示具体百分比数字（tvBattery 隐藏/不设置文本）
         if (tvBattery != null) {
             int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, 0);
             int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
             int batteryPercent = level * 100 / scale;
-            tvBattery.setText(batteryPercent + "%");
             Log.i(TAG, "当前电量：" + batteryPercent + "%");
         }
     }

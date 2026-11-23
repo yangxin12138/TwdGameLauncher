@@ -90,6 +90,7 @@ public class MainActivity extends AppCompatActivity {
         ivBattery = findViewById(R.id.im_battery);
         ivCharging = findViewById(R.id.im_charging);
         tvBattery = findViewById(R.id.tv_battery);
+        tvBattery.setVisibility(View.GONE);
         updateTimeRunnable.run();
         statusManager = new SystemStatusManager(this, ivSdCard, R.drawable.ic_sdcard,ivCharging,R.drawable.ic_charging,tvBattery);
         statusManager.registerStatusBroadcasts();
@@ -262,14 +263,12 @@ public class MainActivity extends AppCompatActivity {
         int batteryLevel = getBatteryLevel();
         Log.i(TAG, "电池电量：" + batteryLevel + "%");
 
-        if (batteryLevel >= 80) {
-            ivBattery.setImageResource(R.drawable.ic_battery_full);
-        } else if (batteryLevel >= 60) {
-            ivBattery.setImageResource(R.drawable.ic_battery_more);
-        } else if (batteryLevel >= 20) {
-            ivBattery.setImageResource(R.drawable.ic_battery_half);
+        if (batteryLevel < 20) {
+            // 低电量：红色电池图标
+            ivBattery.setImageResource(R.drawable.ic_battery_lowbattery);
         } else {
-            ivBattery.setImageResource(R.drawable.ic_battery_less);
+            // 20% 及以上：满电图标
+            ivBattery.setImageResource(R.drawable.ic_battery_full);
         }
         // 电池图标始终显示
         ivBattery.setVisibility(ImageView.VISIBLE);
