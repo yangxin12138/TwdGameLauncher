@@ -9,4 +9,5 @@
     <string name="index_music">Muzika</string>
     <string name="index_image">Paveiksliukas</string>
     <string name="index_video">Video</string>
+    <string name="index_myapp">Programinė įranga</string>
 </resources>

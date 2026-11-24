@@ -9,5 +9,6 @@
     <string name="index_music">Music</string>
     <string name="index_image">Image</string>
     <string name="index_video">Video</string>
+    <string name="index_myapp">MyApp</string>
 
 </resources>

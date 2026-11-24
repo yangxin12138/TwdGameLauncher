@@ -9,4 +9,5 @@
     <string name="index_music">Zene</string>
     <string name="index_image">Kép</string>
     <string name="index_video">Video</string>
+    <string name="index_myapp">Alkalmazás</string>
 </resources>

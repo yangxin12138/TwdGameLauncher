@@ -50,9 +50,10 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_video;
     LinearLayout ll_image;
     LinearLayout ll_settings;
+    LinearLayout ll_myapp;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_tiktok;
-    private TextView tv_game,tv_youtube,tv_music,tv_video,tv_image,tv_settings;
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_myapp;
+    private TextView tv_game,tv_youtube,tv_music,tv_video,tv_image,tv_settings,tv_myapp;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -76,6 +77,7 @@ public class MainActivity extends AppCompatActivity {
         ll_video = findViewById(R.id.ll_video);
         ll_image = findViewById(R.id.ll_image);
         ll_settings = findViewById(R.id.ll_settings);
+        ll_myapp =findViewById(R.id.ll_myapp);
 
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
@@ -83,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
         im_youtube = findViewById(R.id.im_youtube);
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
+        im_myapp = findViewById(R.id.im_myapp);
 
         tv_video = findViewById(R.id.tv_video);
         tv_image = findViewById(R.id.tv_image);
@@ -90,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
         tv_youtube = findViewById(R.id.tv_youtube);
         tv_music = findViewById(R.id.tv_music);
         tv_settings = findViewById(R.id.tv_settings);
+        tv_myapp = findViewById(R.id.tv_myapp);
 
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game,tv_game, R.drawable.game_normal, R.drawable.game_focus);
@@ -98,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_video, im_video,tv_video, R.drawable.video_normal, R.drawable.video_focus);
         setFocusListener(ll_image, im_image,tv_image, R.drawable.photo_normal, R.drawable.photo_focus);
         setFocusListener(ll_settings, im_settings,tv_settings, R.drawable.settings_normal, R.drawable.settings_focus);
+        setFocusListener(ll_myapp, im_myapp,tv_myapp, R.drawable.myapp_normal, R.drawable.myapp_focus);
 
         tv_time = findViewById(R.id.tv_time);
         tv_date = findViewById(R.id.tv_date);

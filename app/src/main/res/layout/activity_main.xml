@@ -204,7 +204,7 @@
             android:focusableInTouchMode="true"
             android:orientation="vertical"
             android:nextFocusLeft="@id/ll_youtube"
-            android:nextFocusDown="@id/ll_video"
+            android:nextFocusDown="@id/ll_myapp"
             android:nextFocusRight="@id/ll_music"
             app:layout_constraintStart_toEndOf="@+id/ll_youtube"
             app:layout_constraintTop_toTopOf="parent">
@@ -236,7 +236,7 @@
 
         <LinearLayout
             android:id="@+id/ll_music"
-            android:layout_width="@dimen/content_ll_width"
+            android:layout_width="@dimen/content_ll_width_second"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_ll_marginStart"
             android:layout_marginTop="@dimen/content_ll_second_marginTop"
@@ -276,9 +276,9 @@
 
         <LinearLayout
             android:id="@+id/ll_image"
-            android:layout_width="@dimen/content_ll_width"
+            android:layout_width="@dimen/content_ll_width_second"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart_inside"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
             android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
@@ -316,9 +316,9 @@
 
         <LinearLayout
             android:id="@+id/ll_video"
-            android:layout_width="@dimen/content_ll_width"
+            android:layout_width="@dimen/content_ll_width_second"
             android:layout_height="@dimen/content_ll_height"
-            android:layout_marginStart="@dimen/content_ll_marginStart_inside"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
             android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
@@ -326,6 +326,7 @@
             android:orientation="vertical"
             android:nextFocusUp="@id/ll_settings"
             android:nextFocusLeft="@id/ll_image"
+            android:nextFocusRight="@id/ll_myapp"
             app:layout_constraintStart_toEndOf="@+id/ll_image"
             app:layout_constraintTop_toBottomOf="@+id/ll_game">
 
@@ -349,6 +350,45 @@
                 android:ellipsize="marquee"
                 android:singleLine="true"
                 android:text="@string/index_video"
+                android:textColor="#fff"
+                android:textSize="@dimen/content_ll_tv_size" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_myapp"
+            android:layout_width="@dimen/content_ll_width_second"
+            android:layout_height="@dimen/content_ll_height"
+            android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical"
+            android:nextFocusUp="@id/ll_settings"
+            android:nextFocusLeft="@id/ll_video"
+            app:layout_constraintStart_toEndOf="@+id/ll_video"
+            app:layout_constraintTop_toBottomOf="@+id/ll_game">
+
+            <ImageView
+                android:duplicateParentState="true"
+                android:id="@+id/im_myapp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="3"
+                android:scaleType="fitXY"
+                android:src="@drawable/myapp_normal" />
+
+            <TextView
+                android:id="@+id/tv_myapp"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_gravity="center_horizontal"
+                android:gravity="bottom"
+                android:duplicateParentState="true"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="@string/index_myapp"
                 android:textColor="#fff"
                 android:textSize="@dimen/content_ll_tv_size" />
         </LinearLayout>
