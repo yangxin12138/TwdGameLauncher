@@ -6,8 +6,12 @@
     <string name="index_settings">Indstillinger</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Tilbage</string>
+    <string name="bt_uninstall">Fjern installation</string>
     <string name="index_music">Musik</string>
     <string name="index_image">Billede</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Applikation</string>
+    <string name="application_cancel">Afbryd</string>
+    <string name="application_confirm">Bekræft</string>
+    <string name="application_isuninstall">Er du sikker på, at du vil fjerne denne app?</string>
 </resources>

@@ -6,8 +6,12 @@
     <string name="index_settings">Inställningar</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Tillbaka</string>
+    <string name="bt_uninstall">Avinstallera</string>
     <string name="index_music">Musik</string>
     <string name="index_image">Bild</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Applikation</string>
+    <string name="application_cancel">Avbryt</string>
+    <string name="application_confirm">Bekräfta</string>
+    <string name="application_isuninstall">Är du säker på att du vill avinstallera denna app?</string>
 </resources>

@@ -6,8 +6,12 @@
     <string name="index_settings">Nastavenia</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Späť</string>
+    <string name="bt_uninstall">Odinštalovať</string>
     <string name="index_music">Hudba</string>
     <string name="index_image">Obraz</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Aplikácia</string>
+    <string name="application_cancel">Zrušiť</string>
+    <string name="application_confirm">Potvrď</string>
+    <string name="application_isuninstall">Naozaj chcete odinštalovať túto aplikáciu?</string>
 </resources>

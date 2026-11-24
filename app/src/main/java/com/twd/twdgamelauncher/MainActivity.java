@@ -180,6 +180,10 @@ public class MainActivity extends AppCompatActivity {
                     //openApp();
                     launchMediaPlayer("all_storages","Video");
                     return true; // 视频
+                }else if (ll_myapp.hasFocus()) {
+                    Intent intent = new Intent(this, MyApplicationActivity.class);
+                    startActivity(intent);
+                    return true; // 视频
                 }
         }
         return super.onKeyDown(keyCode, event);

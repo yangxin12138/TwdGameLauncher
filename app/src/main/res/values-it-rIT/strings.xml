@@ -6,8 +6,12 @@
     <string name="index_settings">Impostazioni</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Indietro</string>
+    <string name="bt_uninstall">Disinstalla</string>
     <string name="index_music">Musica</string>
     <string name="index_image">Immagine</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Applicazione</string>
+    <string name="application_cancel">Annulla</string>
+    <string name="application_confirm">Conferma</string>
+    <string name="application_isuninstall">Sei sicuro di voler disinstallare questa app?</string>
 </resources>

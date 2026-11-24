@@ -6,8 +6,12 @@
     <string name="index_settings">Nustatymai</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Atgal</string>
+    <string name="bt_uninstall">Ištrinti</string>
     <string name="index_music">Muzika</string>
     <string name="index_image">Paveiksliukas</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Programinė įranga</string>
+    <string name="application_cancel">Atsisakyti</string>
+    <string name="application_confirm">Patvirtinkite</string>
+    <string name="application_isuninstall">Ar tikrai norite pašalinti šią programą?</string>
 </resources>

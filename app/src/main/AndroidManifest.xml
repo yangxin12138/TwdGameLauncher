@@ -23,6 +23,9 @@
         android:theme="@style/Theme.TwdGameLauncher"
         tools:targetApi="31">
         <activity
+            android:name=".MyApplicationActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleInstance">
@@ -33,6 +36,15 @@
                 <category android:name="android.intent.category.HOME" />
             </intent-filter>
         </activity>
+        <receiver android:name=".PackageStaticReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <action android:name="android.intent.action.PACKAGE_REPLACED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

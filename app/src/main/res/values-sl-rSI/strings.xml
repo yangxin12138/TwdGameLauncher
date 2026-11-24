@@ -6,8 +6,12 @@
     <string name="index_settings">Nastavitve</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Nazaj</string>
+    <string name="bt_uninstall">Odstrani</string>
     <string name="index_music">Muzyka</string>
     <string name="index_image">Slika</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Aplikacija</string>
+    <string name="application_cancel">Prekliči</string>
+    <string name="application_confirm">Potrdi</string>
+    <string name="application_isuninstall">Ali ste prepričani, da želite odstraniti to aplikacijo?</string>
 </resources>

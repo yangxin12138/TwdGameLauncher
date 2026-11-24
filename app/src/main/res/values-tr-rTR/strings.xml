@@ -6,8 +6,12 @@
     <string name="index_settings">Ayarlar</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Geri</string>
+    <string name="bt_uninstall">Kaldır</string>
     <string name="index_music">Müzik</string>
     <string name="index_image">Resim</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Uygulama</string>
+    <string name="application_cancel">İptal</string>
+    <string name="application_confirm">Onayla</string>
+    <string name="application_isuninstall">Bu uygulamayı gerçekten deinstall etmek istiyormusunuz?</string>
 </resources>

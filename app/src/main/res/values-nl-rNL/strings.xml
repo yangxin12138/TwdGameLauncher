@@ -6,8 +6,12 @@
     <string name="index_settings">Instellingen</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Terug</string>
+    <string name="bt_uninstall">Deinstalleren</string>
     <string name="index_music">Muziek</string>
     <string name="index_image">Afbeelding</string>
     <string name="index_video">Video</string>
     <string name="index_myapp">Toepassing</string>
+    <string name="application_cancel">Annuleren</string>
+    <string name="application_confirm">Bevestig</string>
+    <string name="application_isuninstall">Weet je zeker dat je deze app wilt verwijderen?</string>
 </resources>

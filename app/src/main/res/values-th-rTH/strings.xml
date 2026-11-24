@@ -6,8 +6,12 @@
     <string name="index_settings">การตั้งค่า</string>
     <string name="bt_ok">โอเค</string>
     <string name="bt_back">กลับ</string>
+    <string name="bt_uninstall">ถอนการติดตั้ง</string>
     <string name="index_music">ดนตรี</string>
     <string name="index_image">ภาพ</string>
     <string name="index_video">วิดีโอ</string>
     <string name="index_myapp">แอปพลิเคชัน</string>
+    <string name="application_cancel">ยกเลิก</string>
+    <string name="application_confirm">ยืนยัน</string>
+    <string name="application_isuninstall">คุณแน่ใจว่าต้องการถอนการติดตั้งแอปนี้?</string>
 </resources>

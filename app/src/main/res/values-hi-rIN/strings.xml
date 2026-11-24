@@ -6,8 +6,12 @@
     <string name="index_settings">सेटिंग्स</string>
     <string name="bt_ok">ठीक है</string>
     <string name="bt_back">पीछे</string>
+    <string name="bt_uninstall">अनइंस्टॉल</string>
     <string name="index_music">संगीत</string>
     <string name="index_image">छवि</string>
     <string name="index_video">वीडियो</string>
     <string name="index_myapp">एप्लिकेशन</string>
+    <string name="application_cancel">रद्द करें</string>
+    <string name="application_confirm">पुष्टि करें</string>
+    <string name="application_isuninstall">क्या आप यह ऐप अनइंस्टॉल करना चाहते हैं?</string>
 </resources>

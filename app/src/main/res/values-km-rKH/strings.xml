@@ -6,8 +6,12 @@
     <string name="index_settings">ការកំណត់</string>
     <string name="bt_ok">OK</string>
     <string name="bt_back">Back</string>
+    <string name="bt_uninstall">Uninstall</string>
     <string name="index_music">តន្ត្រី</string>
     <string name="index_image">រូបភាព</string>
     <string name="index_video">វីដេអូ</string>
     <string name="index_myapp">កម្មវិធី</string>
+    <string name="application_cancel">លុបចោល</string>
+    <string name="application_confirm">បញ្ជាក់</string>
+    <string name="application_isuninstall">តើអ្នកប្រាកដជាចង់លុបកម្មវិធីនេះឬ?</string>
 </resources>
