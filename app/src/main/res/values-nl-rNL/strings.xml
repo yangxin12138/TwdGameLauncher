@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">DRAADLOOS CASTEN</string>
+    <string name="bt_uninstall">Deinstalleren</string>
+    <string name="application_cancel">Annuleren</string>
+    <string name="application_confirm">Bevestig</string>
+    <string name="application_isuninstall">Weet je zeker dat je deze app wilt verwijderen?</string>
 </resources>

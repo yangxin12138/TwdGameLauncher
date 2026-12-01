@@ -35,4 +35,23 @@
     <dimen name="other_bottom_marginTop">250dp</dimen>
     <dimen name="other_content_ll_marginStart">50dp</dimen>
     <dimen name="other_content_ll_marginTop">100dp</dimen>
+
+    <dimen name="application_icon_height">240dp</dimen>
+    <dimen name="application_icon_width">210dp</dimen>
+    <dimen name="application_icon_paddingTop">25dp</dimen>
+    <dimen name="application_image">150dp</dimen>
+    <dimen name="application_image_height">137dp</dimen>
+    <dimen name="application_icon_textsize">25sp</dimen>
+    <dimen name="application_item_radius">15dp</dimen>
+    <dimen name="unset_height">220dp</dimen>
+    <dimen name="uninstall_padding">16dp</dimen>
+    <dimen name="unset_image_size">80dp</dimen>
+    <dimen name="unset_text_size">15sp</dimen>
+    <dimen name="uninstall_title_padding_start">20dp</dimen>
+    <dimen name="unset_button_margintTop">25dp</dimen>
+    <dimen name="unset_button_width">200dp</dimen>
+    <dimen name="unset_button_text_size">25sp</dimen>
+    <dimen name="unset_cancel_marginStart">180dp</dimen>
+    <dimen name="unset_confirm_marginStart">60dp</dimen>
+    <dimen name="unset_confirm_marginEnd">130dp</dimen>
 </resources>

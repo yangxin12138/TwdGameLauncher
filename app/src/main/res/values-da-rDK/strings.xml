@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">TRÅDLØS CASTING</string>
+    <string name="bt_uninstall">Fjern installation</string>
+    <string name="application_cancel">Afbryd</string>
+    <string name="application_confirm">Bekræft</string>
+    <string name="application_isuninstall">Er du sikker på, at du vil fjerne denne app?</string>
 </resources>

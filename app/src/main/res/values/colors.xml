@@ -3,4 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="slap_color">#282828</color>
+    <color name="black_bg">#232222</color>
+    <color name="blue">#0E177D</color>
 </resources>

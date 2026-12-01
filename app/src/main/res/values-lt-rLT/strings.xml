@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">WI-FI TRANSLIACIJA</string>
+    <string name="bt_uninstall">Ištrinti</string>
+    <string name="application_cancel">Atsisakyti</string>
+    <string name="application_confirm">Patvirtinkite</string>
+    <string name="application_isuninstall">Ar tikrai norite pašalinti šią programą?</string>
 </resources>

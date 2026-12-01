@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">وائرلیس کاسٹ</string>
+    <string name="bt_uninstall">انسٹال کریں</string>
+    <string name="application_cancel">منسوخ کریں</string>
+    <string name="application_confirm">تصدیق کریں</string>
+    <string name="application_isuninstall">کیا آپ اس ایپ کو انسٹال کرنا چاہتے ہیں؟</string>
 </resources>

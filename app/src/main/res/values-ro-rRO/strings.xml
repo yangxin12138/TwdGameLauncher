@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">TRANSMITERE</string>
+    <string name="bt_uninstall">Dezinstalează</string>
+    <string name="application_cancel">Anulare</string>
+    <string name="application_confirm">Confirmă</string>
+    <string name="application_isuninstall">Ești sigur că vrei să dezinstalezi această aplicație?</string>
 </resources>

@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">CAST SCREEN</string>
+    <string name="bt_uninstall">Odstrani</string>
+    <string name="application_cancel">Prekliči</string>
+    <string name="application_confirm">Potrdi</string>
+    <string name="application_isuninstall">Ali ste prepričani, da želite odstraniti to aplikacijo?</string>
 </resources>

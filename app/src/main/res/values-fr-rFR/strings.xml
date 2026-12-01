@@ -16,5 +16,9 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">DIFFUSION SANS FIL</string>
+    <string name="bt_uninstall">Désinstaller</string>
+    <string name="application_cancel">Annuler</string>
+    <string name="application_confirm">Confirmez</string>
+    <string name="application_isuninstall">Êtes-vous sûr de vouloir désinstaller cette application ?</string>
 
 </resources>

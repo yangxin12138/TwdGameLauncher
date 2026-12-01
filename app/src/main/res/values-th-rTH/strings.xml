@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">ฉายไร้สาย</string>
+    <string name="bt_uninstall">ถอนการติดตั้ง</string>
+    <string name="application_cancel">ยกเลิก</string>
+    <string name="application_confirm">ยืนยัน</string>
+    <string name="application_isuninstall">คุณแน่ใจว่าต้องการถอนการติดตั้งแอปนี้?</string>
 </resources>

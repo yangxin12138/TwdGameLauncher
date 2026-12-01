@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">ការចាក់បញ្ចាំងឥតខ្សែ</string>
+    <string name="bt_uninstall">Uninstall</string>
+    <string name="application_cancel">លុបចោល</string>
+    <string name="application_confirm">បញ្ជាក់</string>
+    <string name="application_isuninstall">តើអ្នកប្រាកដជាចង់លុបកម្មវិធីនេះឬ?</string>
 </resources>

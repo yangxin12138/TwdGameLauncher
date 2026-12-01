@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">WI-FI VETÍTÉS</string>
+    <string name="bt_uninstall">Távolítsa el</string>
+    <string name="application_cancel">Mégse</string>
+    <string name="application_confirm">Megerősítés</string>
+    <string name="application_isuninstall">Biztosan törölni szeretnéd ezt az alkalmazást?</string>
 </resources>

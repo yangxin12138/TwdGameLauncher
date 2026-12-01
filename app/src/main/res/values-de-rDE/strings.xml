@@ -16,5 +16,9 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">KABELLOS SPIEGELN</string>
+    <string name="bt_uninstall">Deinstallieren</string>
+    <string name="application_cancel">Stornieren</string>
+    <string name="application_confirm">Bestätigen</string>
+    <string name="application_isuninstall">Bist du sicher, dass du diese App deinstallieren möchtest?</string>
 
 </resources>

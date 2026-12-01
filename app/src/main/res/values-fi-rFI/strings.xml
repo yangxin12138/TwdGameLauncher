@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">LANGATON LÄHETYS</string>
+    <string name="bt_uninstall">Poista ohjelma</string>
+    <string name="application_cancel">Peruuta</string>
+    <string name="application_confirm">Vahvista</string>
+    <string name="application_isuninstall">Oletko varma, että haluat poistaa tämän sovelluksen?</string>
 </resources>

@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">TRUYỀN KHÔNG DÂY</string>
+    <string name="bt_uninstall">Gỡ bỏ</string>
+    <string name="application_cancel">Hủy</string>
+    <string name="application_confirm">Xác nhận</string>
+    <string name="application_isuninstall">Bạn có chắc muốn gỡ bỏ ứng dụng này?</string>
 </resources>

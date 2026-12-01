@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">KABLOSUZ YANSITMA</string>
+    <string name="bt_uninstall">Kaldır</string>
+    <string name="application_cancel">İptal</string>
+    <string name="application_confirm">Onayla</string>
+    <string name="application_isuninstall">Bu uygulamayı gerçekten deinstall etmek istiyormusunuz?</string>
 </resources>

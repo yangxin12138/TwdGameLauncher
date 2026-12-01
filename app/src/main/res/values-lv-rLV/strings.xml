@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">WI-FI TRANSLĀCIJA</string>
+    <string name="bt_uninstall">Nolādēt</string>
+    <string name="application_cancel">Atcelt</string>
+    <string name="application_confirm">Apstiprināt</string>
+    <string name="application_isuninstall">Vai jūs esat pārliecināts, ka vēlaties atinstalēt šo programmatūru?</string>
 </resources>

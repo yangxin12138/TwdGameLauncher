@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">SIARAN WAYARLES</string>
+    <string name="bt_uninstall">Uninstall</string>
+    <string name="application_cancel">Batal</string>
+    <string name="application_confirm">Konfirmasi</string>
+    <string name="application_isuninstall">Adakah anda pasti ingin membatalkan pemasangan aplikasi ini?</string>
 </resources>

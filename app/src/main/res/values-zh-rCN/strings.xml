@@ -16,5 +16,9 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">无线投屏</string>
+    <string name="bt_uninstall">卸载</string>
+    <string name="application_cancel">取消</string>
+    <string name="application_confirm">确认</string>
+    <string name="application_isuninstall">你确定要卸载这个应用吗？</string>
 
 </resources>

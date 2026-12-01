@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">BEZDRÁTOVÉ VYSÍLÁNÍ</string>
+    <string name="bt_uninstall">Odinstalovat</string>
+    <string name="application_cancel">Zrušit</string>
+    <string name="application_confirm">Potvrdit</string>
+    <string name="application_isuninstall">Jsi si jistý, že chceš odinstalovat tuto aplikaci?</string>
 </resources>

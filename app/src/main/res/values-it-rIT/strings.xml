@@ -16,4 +16,8 @@
     <string name="label_facebook">FACEBOOK</string>
     <string name="label_tiktok">TIKTOK</string>
     <string name="label_castscreen">TRASMISSIONE WI-FI</string>
+    <string name="bt_uninstall">Disinstalla</string>
+    <string name="application_cancel">Annulla</string>
+    <string name="application_confirm">Conferma</string>
+    <string name="application_isuninstall">Sei sicuro di voler disinstallare questa app?</string>
 </resources>
