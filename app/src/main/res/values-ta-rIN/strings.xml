@@ -20,4 +20,7 @@
     <string name="application_cancel">செய்தி</string>
     <string name="application_confirm">உறுதிப்படுத்து</string>
     <string name="application_isuninstall">இந்த பயன்பாட்டை நீக்க விரும்புகிறீர்களா?</string>
+    <string name="label_psp">PSP விளையாட்டுகள்</string>
+    <string name="label_nds">NDS விளையாட்டுகள்</string>
+    <string name="label_other_games">மற்ற விளையாட்டுகள்</string>
 </resources>

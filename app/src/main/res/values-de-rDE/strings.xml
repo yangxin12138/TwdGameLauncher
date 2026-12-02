@@ -20,5 +20,8 @@
     <string name="application_cancel">Stornieren</string>
     <string name="application_confirm">Bestätigen</string>
     <string name="application_isuninstall">Bist du sicher, dass du diese App deinstallieren möchtest?</string>
+    <string name="label_psp">PSP SPIELE</string>
+    <string name="label_nds">NDS SPIELE</string>
+    <string name="label_other_games">WEITERE SPIELE</string>
 
 </resources>

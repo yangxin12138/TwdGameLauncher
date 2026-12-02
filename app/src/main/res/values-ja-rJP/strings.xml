@@ -20,4 +20,7 @@
     <string name="application_cancel">アンヌラ</string>
     <string name="application_confirm">確認します</string>
     <string name="application_isuninstall">このアプリをアンインストールしてもよろしいですか？</string>
+    <string name="label_psp">PSPゲーム</string>
+    <string name="label_nds">NDSゲーム</string>
+    <string name="label_other_games">その他のゲーム</string>
 </resources>

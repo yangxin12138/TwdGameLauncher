@@ -20,4 +20,7 @@
     <string name="application_cancel">Ακύρωση</string>
     <string name="application_confirm">Επιβεβαίωση</string>
     <string name="application_isuninstall">Είσαι σίγουρος ότι θέλεις να απεγκαταστήσεις αυτή την εφαρμογή;</string>
+    <string name="label_psp">PSP ΠΑΙΧΝΙΔΙΑ</string>
+    <string name="label_nds">NDS ΠΑΙΧΝΙΔΙΑ</string>
+    <string name="label_other_games">ΑΛΛΑ ΠΑΙΧΝΙΔΙΑ</string>
 </resources>

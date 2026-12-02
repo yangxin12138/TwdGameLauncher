@@ -20,4 +20,7 @@
     <string name="application_cancel">Batal</string>
     <string name="application_confirm">Konfirmasi</string>
     <string name="application_isuninstall">Apakah Anda yakin ingin menghapus aplikasi ini?</string>
+    <string name="label_psp">PSP GAME</string>
+    <string name="label_nds">NDS GAME</string>
+    <string name="label_other_games">GAME LAIN</string>
 </resources>

@@ -20,4 +20,7 @@
     <string name="application_cancel">Anulare</string>
     <string name="application_confirm">Confirmă</string>
     <string name="application_isuninstall">Ești sigur că vrei să dezinstalezi această aplicație?</string>
+    <string name="label_psp">PSP JOCURI</string>
+    <string name="label_nds">NDS JOCURI</string>
+    <string name="label_other_games">ALTE JOCURI</string>
 </resources>

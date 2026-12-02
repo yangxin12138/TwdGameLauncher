@@ -20,5 +20,8 @@
     <string name="application_cancel">Annuler</string>
     <string name="application_confirm">Confirmez</string>
     <string name="application_isuninstall">Êtes-vous sûr de vouloir désinstaller cette application ?</string>
+    <string name="label_psp">PSP JEUX</string>
+    <string name="label_nds">NDS JEUX</string>
+    <string name="label_other_games">AUTRES JEUX</string>
 
 </resources>

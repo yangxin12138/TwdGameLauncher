@@ -20,4 +20,7 @@
     <string name="application_cancel">Cancel</string>
     <string name="application_confirm">Kumpirma</string>
     <string name="application_isuninstall">Sigurado ka ba na gusto mong uninstall ang app na ito?</string>
+    <string name="label_psp">PSP GAMES</string>
+    <string name="label_nds">NDS GAMES</string>
+    <string name="label_other_games">OTHER GAMES</string>
 </resources>

@@ -20,4 +20,7 @@
     <string name="application_cancel">Avbryt</string>
     <string name="application_confirm">Bekräfta</string>
     <string name="application_isuninstall">Är du säker på att du vill avinstallera denna app?</string>
+    <string name="label_psp">PSP SPEL</string>
+    <string name="label_nds">NDS SPEL</string>
+    <string name="label_other_games">ANDRA SPEL</string>
 </resources>

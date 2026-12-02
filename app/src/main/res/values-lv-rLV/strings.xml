@@ -20,4 +20,7 @@
     <string name="application_cancel">Atcelt</string>
     <string name="application_confirm">Apstiprināt</string>
     <string name="application_isuninstall">Vai jūs esat pārliecināts, ka vēlaties atinstalēt šo programmatūru?</string>
+    <string name="label_psp">PSP SPĒLES</string>
+    <string name="label_nds">NDS SPĒLES</string>
+    <string name="label_other_games">CITAS SPĒLES</string>
 </resources>

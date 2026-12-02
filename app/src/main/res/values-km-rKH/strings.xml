@@ -20,4 +20,7 @@
     <string name="application_cancel">លុបចោល</string>
     <string name="application_confirm">បញ្ជាក់</string>
     <string name="application_isuninstall">តើអ្នកប្រាកដជាចង់លុបកម្មវិធីនេះឬ?</string>
+    <string name="label_psp">PSP ហ្គេម</string>
+    <string name="label_nds">NDS ហ្គេម</string>
+    <string name="label_other_games">ហ្គេមផ្សេងទៀត</string>
 </resources>

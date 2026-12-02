@@ -20,4 +20,7 @@
     <string name="application_cancel">Hủy</string>
     <string name="application_confirm">Xác nhận</string>
     <string name="application_isuninstall">Bạn có chắc muốn gỡ bỏ ứng dụng này?</string>
+    <string name="label_psp">PSP TRÒ CHƠI</string>
+    <string name="label_nds">NDS TRÒ CHƠI</string>
+    <string name="label_other_games">TRÒ CHƠI KHÁC</string>
 </resources>

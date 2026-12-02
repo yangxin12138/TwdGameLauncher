@@ -20,4 +20,7 @@
     <string name="application_cancel">Peruuta</string>
     <string name="application_confirm">Vahvista</string>
     <string name="application_isuninstall">Oletko varma, että haluat poistaa tämän sovelluksen?</string>
+    <string name="label_psp">PSP PELIT</string>
+    <string name="label_nds">NDS PELIT</string>
+    <string name="label_other_games">MUUT PELIT</string>
 </resources>

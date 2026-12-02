@@ -154,8 +154,9 @@ public class MainActivity extends AppCompatActivity {
                     openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
                     return true; // 设置
                 } else if (ll_game.hasFocus()) {
-                    openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
-                    return true; // 本地游戏
+                    Intent intent = new Intent(this,GamesAppActivity.class);
+                    startActivity(intent);
+                    return true; // 游戏
                 } else if (ll_other.hasFocus()) {
                     Intent intent = new Intent(this,OtherAppActivity.class);
                     startActivity(intent);

@@ -20,4 +20,7 @@
     <string name="application_cancel">Mégse</string>
     <string name="application_confirm">Megerősítés</string>
     <string name="application_isuninstall">Biztosan törölni szeretnéd ezt az alkalmazást?</string>
+    <string name="label_psp">PSP JÁTÉKOK</string>
+    <string name="label_nds">NDS JÁTÉKOK</string>
+    <string name="label_other_games">TOVÁBBI JÁTÉKOK</string>
 </resources>

@@ -20,4 +20,7 @@
     <string name="application_cancel">İptal</string>
     <string name="application_confirm">Onayla</string>
     <string name="application_isuninstall">Bu uygulamayı gerçekten deinstall etmek istiyormusunuz?</string>
+    <string name="label_psp">PSP OYUNLAR</string>
+    <string name="label_nds">NDS OYUNLAR</string>
+    <string name="label_other_games">DİĞER OYUNLAR</string>
 </resources>

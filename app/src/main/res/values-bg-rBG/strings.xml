@@ -20,4 +20,7 @@
     <string name="application_cancel">Отказ</string>
     <string name="application_confirm">Потвърди</string>
     <string name="application_isuninstall">Сигурни ли си, че искаш да изтриеш това приложение?</string>
+    <string name="label_psp">PSP ИГРИ</string>
+    <string name="label_nds">NDS ИГРИ</string>
+    <string name="label_other_games">ДРУГИ ИГРИ</string>
 </resources>

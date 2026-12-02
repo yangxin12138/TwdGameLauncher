@@ -20,4 +20,7 @@
     <string name="application_cancel">取消</string>
     <string name="application_confirm">確認</string>
     <string name="application_isuninstall">你確定要解除安裝此應用程式嗎？</string>
+    <string name="label_psp">PSP遊戲</string>
+    <string name="label_nds">NDS遊戲</string>
+    <string name="label_other_games">其他遊戲</string>
 </resources>

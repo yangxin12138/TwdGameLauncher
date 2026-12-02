@@ -20,4 +20,7 @@
     <string name="application_cancel">Zrušit</string>
     <string name="application_confirm">Potvrdit</string>
     <string name="application_isuninstall">Jsi si jistý, že chceš odinstalovat tuto aplikaci?</string>
+    <string name="label_psp">PSP HRY</string>
+    <string name="label_nds">NDS HRY</string>
+    <string name="label_other_games">DALŠÍ HRY</string>
 </resources>

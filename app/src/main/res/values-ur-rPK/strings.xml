@@ -20,4 +20,7 @@
     <string name="application_cancel">منسوخ کریں</string>
     <string name="application_confirm">تصدیق کریں</string>
     <string name="application_isuninstall">کیا آپ اس ایپ کو انسٹال کرنا چاہتے ہیں؟</string>
+    <string name="label_psp">PSP گیمز</string>
+    <string name="label_nds">NDS گیمز</string>
+    <string name="label_other_games">دیگر گیمز</string>
 </resources>

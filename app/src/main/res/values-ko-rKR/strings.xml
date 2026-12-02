@@ -20,4 +20,7 @@
     <string name="application_cancel">취소</string>
     <string name="application_confirm">확인하세요</string>
     <string name="application_isuninstall">이 앱을 정말로 제거하시겠습니까?</string>
+    <string name="label_psp">PSP 게임</string>
+    <string name="label_nds">NDS 게임</string>
+    <string name="label_other_games">기타 게임</string>
 </resources>

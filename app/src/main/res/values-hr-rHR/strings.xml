@@ -20,4 +20,7 @@
     <string name="application_cancel">Otkazati</string>
     <string name="application_confirm">Potvrdi</string>
     <string name="application_isuninstall">Stvarno želite obrisati ovu aplikaciju?</string>
+    <string name="label_psp">PSP IGRE</string>
+    <string name="label_nds">NDS IGRE</string>
+    <string name="label_other_games">DRUGE IGRE</string>
 </resources>
