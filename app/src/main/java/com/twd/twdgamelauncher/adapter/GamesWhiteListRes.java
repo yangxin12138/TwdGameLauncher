@@ -15,13 +15,17 @@ public class GamesWhiteListRes {
             "com.xugame.gameconsoleMenu/com.xugame.gameconsole.activity.localgamelist.PSPGameListActivity";
     public static final String OTHER_COMPONENT =
             "com.xugame.gameconsoleMenu/com.xugame.gameconsole.activity.home.NewLocalGameScanActivity";
+    public static final String NDS_COMPONENT =
+            "com.seefun.nds/com.dsemu.drastic.DraSticActivity";
     static {
 
         GMAES_WHITE_ICON_MAP.put(PSP_COMPONENT, R.drawable.psp_games);
         GMAES_WHITE_ICON_MAP.put(OTHER_COMPONENT, R.drawable.other_games);
+        GMAES_WHITE_ICON_MAP.put(NDS_COMPONENT, R.drawable.nds_games);
 
         GAMES_WHITE_LABEL_MAP.put(PSP_COMPONENT, R.string.label_psp);
         GAMES_WHITE_LABEL_MAP.put(OTHER_COMPONENT, R.string.label_other_games);
+        GAMES_WHITE_LABEL_MAP.put(NDS_COMPONENT, R.string.label_nds);
     }
 
     /** 拼 component key 的统一入口 */

@@ -43,6 +43,8 @@ public class GamesAppActivity extends AppCompatActivity {
                 "com.xugame.gameconsole.activity.localgamelist.PSPGameListActivity"});
         add(new String[]{"com.xugame.gameconsoleMenu",
                 "com.xugame.gameconsole.activity.home.NewLocalGameScanActivity"});
+        add(new String[]{"com.seefun.nds",
+                "com.dsemu.drastic.DraSticActivity"});
     }};
 
     private PackageUiRefreshReceiver uiRefreshReceiver;
