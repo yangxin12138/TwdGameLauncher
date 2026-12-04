@@ -30,7 +30,7 @@ public class MyApplicationActivity extends AppCompatActivity {
     private SharedPreferences sp;
     private final List<String> whitePackageList = new ArrayList<String>(){{
         add("com.twd.facebook");
-        add("com.twd.tiktok");
+        add("com.zhiliaoapp.musically.go");
         add("com.example.bbcnews");
         add("com.chucklefish.stardewvalley");
     }};
