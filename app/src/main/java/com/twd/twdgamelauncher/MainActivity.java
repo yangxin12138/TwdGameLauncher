@@ -43,9 +43,10 @@ public class MainActivity extends AppCompatActivity {
     LinearLayout ll_image;
     LinearLayout ll_settings;
     LinearLayout ll_myapp;
+    LinearLayout ll_tiktok;
 
-    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_myapp;
-    private TextView tv_game,tv_youtube,tv_music,tv_video,tv_image,tv_settings,tv_myapp;
+    private ImageView im_game, im_youtube, im_music, im_video, im_image, im_settings, im_myapp,im_tiktok;
+    private TextView tv_game,tv_youtube,tv_music,tv_video,tv_image,tv_settings,tv_myapp,tv_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -69,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         ll_image = findViewById(R.id.ll_image);
         ll_settings = findViewById(R.id.ll_settings);
         ll_myapp = findViewById(R.id.ll_myapp);
+        ll_tiktok = findViewById(R.id.ll_tiktok);
 
         im_video = findViewById(R.id.im_video);
         im_image = findViewById(R.id.im_image);
@@ -77,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
         im_music = findViewById(R.id.im_music);
         im_settings = findViewById(R.id.im_settings);
         im_myapp = findViewById(R.id.im_myapp);
+        im_tiktok = findViewById(R.id.im_tiktok);
 
         tv_video = findViewById(R.id.tv_video);
         tv_image = findViewById(R.id.tv_image);
@@ -85,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         tv_music = findViewById(R.id.tv_music);
         tv_settings = findViewById(R.id.tv_settings);
         tv_myapp = findViewById(R.id.tv_myapp);
-
+        tv_tiktok = findViewById(R.id.tv_tiktok);
         // 统一绑定焦点监听
         setFocusListener(ll_game, im_game, tv_game,R.drawable.game_normal, R.drawable.game_focus);
         setFocusListener(ll_youtube, im_youtube,tv_youtube, R.drawable.youtube_normal, R.drawable.youtube_focus);
@@ -94,6 +97,7 @@ public class MainActivity extends AppCompatActivity {
         setFocusListener(ll_image, im_image, tv_image,R.drawable.image_normal, R.drawable.image_focus);
         setFocusListener(ll_settings, im_settings, tv_settings,R.drawable.settings_normal, R.drawable.settings_focus);
         setFocusListener(ll_myapp,im_myapp,tv_myapp,R.drawable.myapp_normal,R.drawable.myapp_focus);
+        setFocusListener(ll_tiktok,im_tiktok,tv_tiktok,R.drawable.tiktok_normal,R.drawable.tiktok_focus);
 
         tv_time = findViewById(R.id.tv_time);
         ll_game.requestFocus();
@@ -171,6 +175,9 @@ public class MainActivity extends AppCompatActivity {
                 } else if (ll_youtube.hasFocus()) {
                     openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
                     return true; // youtube
+                }else if (ll_tiktok.hasFocus()) {
+                    openApp("com.zhiliaoapp.musically.go","com.ss.android.ugc.aweme.main.homepage.MainActivity");
+                    return true; // tiktok
                 }else if (ll_music.hasFocus()) {
                     launchMediaPlayer("all_storages","Music");
                     return true; // 音乐
