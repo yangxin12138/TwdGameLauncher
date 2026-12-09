@@ -1,5 +1,6 @@
 package com.twd.twdgamelauncher;
 import android.content.BroadcastReceiver;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -14,8 +15,11 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.AdapterView;
 import android.widget.GridView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.twd.twdgamelauncher.adapter.ApplicationAdapter;
 import java.util.ArrayList;
@@ -37,6 +41,8 @@ public class MyApplicationActivity extends AppCompatActivity {
     private PackageUiRefreshReceiver uiRefreshReceiver;
     // Adapter数据源
     private final List<ResolveInfo> showAppList = new ArrayList<>();
+    private int lastClickedPos = -1;
+    private int currentSelectedPos = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,8 +55,78 @@ public class MyApplicationActivity extends AppCompatActivity {
         gridView = findViewById(R.id.gridView);
         gridView.setAdapter(adapter);
         loadAppList();
+
+        gridView.setOnItemClickListener((parent, view, position, id) -> {
+            if (position >= showAppList.size()) return;
+
+            if (position != adapter.getSelectedPos()) {
+                // 第一次点击：只选中
+                adapter.setSelectedPos(position);
+                currentSelectedPos = position;
+            } else {
+                // 第二次点击同一项：打开
+                ResolveInfo app = showAppList.get(position);
+                openApp(app.activityInfo.packageName, app.activityInfo.name);
+            }
+        });
+
+        gridView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                currentSelectedPos = pos;
+                adapter.setSelectedPos(pos);
+            }
+            @Override public void onNothingSelected(AdapterView<?> p) { }
+        });
+
+// 卸载按钮：
+        findViewById(R.id.btn_uninstall).setOnClickListener(v -> {
+            if (currentSelectedPos < 0 || currentSelectedPos >= showAppList.size()) {
+                Toast.makeText(this, "请先选择一个应用", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            uninstallSelected(currentSelectedPos);
+        });
+
+// 确认按钮：
+        findViewById(R.id.btn_confirm).setOnClickListener(v -> {
+            if (currentSelectedPos < 0 || currentSelectedPos >= showAppList.size()) {
+                Toast.makeText(this, "请先选择一个应用", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            ResolveInfo app = showAppList.get(currentSelectedPos);
+            openApp(app.activityInfo.packageName, app.activityInfo.name);
+        });
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
     }
 
+    private void uninstallSelected(int pos) {
+        if (pos < 0 || pos >= showAppList.size()) return;
+        ResolveInfo app = showAppList.get(pos);
+        PackageManager manager = getPackageManager();
+        String packageName = app.activityInfo.packageName;
+        try {
+            ApplicationInfo ai = manager.getApplicationInfo(packageName, 0);
+            String appName = (String) ai.loadLabel(manager);
+            Drawable appIcon = app.activityInfo.loadIcon(manager);
+            if (appName != null && appIcon != null) {
+                showUninstallDialog(packageName, appName, appIcon);
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+    private void openApp(String packageName, String className) {
+        try {
+            Intent intent = new Intent();
+            intent.setClassName(packageName, className);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "打开失败", Toast.LENGTH_SHORT).show();
+        }
+    }
     @Override
     protected void onStart() {
         super.onStart();
@@ -113,6 +189,9 @@ public class MyApplicationActivity extends AppCompatActivity {
             }
         }
         adapter.notifyDataSetChanged();
+        currentSelectedPos = -1;
+        lastClickedPos = -1;
+        adapter.setSelectedPos(-1);
         Log.i("loadAppList", "列表size="+showAppList.size());
     }
 
@@ -146,42 +225,23 @@ public class MyApplicationActivity extends AppCompatActivity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // 遥控器场景用 getSelectedItemPosition，鼠标场景用 currentSelectedPos
         int pos = gridView.getSelectedItemPosition();
-        if(pos == GridView.INVALID_POSITION || pos >= showAppList.size()){
-            return super.onKeyDown(keyCode, event);
-        }
-        ResolveInfo app = showAppList.get(pos);
-        PackageManager manager = getPackageManager();
-        String packageName = app.activityInfo.packageName;
+        if (pos == GridView.INVALID_POSITION) pos = currentSelectedPos;
+        if (pos == GridView.INVALID_POSITION) pos = adapter.getSelectedPos();
 
         switch (keyCode) {
             case KeyEvent.KEYCODE_BUTTON_A:
-                // A键打开应用
-                String className = app.activityInfo.name;
-                try{
-                    Intent intent = new Intent();
-                    intent.setClassName(packageName,className);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                }catch (Exception e){
-                    e.printStackTrace();
-                }
+                if (pos < 0 || pos >= showAppList.size()) return true;
+                ResolveInfo app = showAppList.get(pos);
+                openApp(app.activityInfo.packageName, app.activityInfo.name);
                 return true;
-
             case KeyEvent.KEYCODE_BUTTON_X:
-                // X键卸载弹窗
-                String appName = null;
-                Drawable appIcon = null;
-                try {
-                    ApplicationInfo applicationInfo = manager.getApplicationInfo(packageName,0);
-                    appName = (String) applicationInfo.loadLabel(manager);
-                    appIcon = app.activityInfo.loadIcon(manager);
-                    if (appName!=null && appIcon != null){
-                        showUninstallDialog(packageName,appName,appIcon);
-                    }
-                } catch (PackageManager.NameNotFoundException e) {
-                    e.printStackTrace();
-                }
+                if (pos < 0 || pos >= showAppList.size()) return true;
+                uninstallSelected(pos);
+                return true;
+            case KeyEvent.KEYCODE_BACK:
+                finish();
                 return true;
         }
         return super.onKeyDown(keyCode, event);

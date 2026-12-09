@@ -25,11 +25,19 @@ public class ApplicationAdapter extends BaseAdapter {
 
     private Context context;
     private List<ResolveInfo> appList;
+    private int selectedPos = -1;
     public ApplicationAdapter(Context context, List<ResolveInfo> appList) {
         this.context = context;
         this.appList = appList;
     }
-
+    public void setSelectedPos(int pos) {
+        if (pos == selectedPos) return;
+        selectedPos = pos;
+        notifyDataSetChanged();
+    }
+    public int getSelectedPos() {
+        return selectedPos;
+    }
     @Override
     public int getCount() {
         return appList.size();
@@ -67,6 +75,14 @@ public class ApplicationAdapter extends BaseAdapter {
             viewHold.tv_name.setText(appName);
             viewHold.iv_icon.setImageDrawable(app.activityInfo.loadIcon(manager));
         }catch (PackageManager.NameNotFoundException e){e.printStackTrace();}
+
+        if (position == selectedPos) {
+            convertView.setSelected(true);
+            convertView.setBackgroundResource(R.drawable.grid_item_selected); // 你的白框资源
+        } else {
+            convertView.setSelected(false);
+            convertView.setBackgroundResource(R.drawable.grid_item_selector); // 默认 selector
+        }
         return convertView;
     }
 
