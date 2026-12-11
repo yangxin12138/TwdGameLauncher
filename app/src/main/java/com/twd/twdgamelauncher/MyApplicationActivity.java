@@ -59,10 +59,15 @@ public class MyApplicationActivity extends AppCompatActivity {
         gridView.setOnItemClickListener((parent, view, position, id) -> {
             if (position >= showAppList.size()) return;
 
-            if (position != adapter.getSelectedPos()) {
-                // 第一次点击：只选中
-                adapter.setSelectedPos(position);
+            if (position != currentSelectedPos) {
                 currentSelectedPos = position;
+                adapter.setSelectedPos(position);
+                view.setSelected(true);
+                for (int i = 0; i < gridView.getChildCount(); i++) {
+                    View child = gridView.getChildAt(i);
+                    int childPos = gridView.getPositionForView(child);
+                    child.setSelected(childPos == position);
+                }
             } else {
                 // 第二次点击同一项：打开
                 ResolveInfo app = showAppList.get(position);
