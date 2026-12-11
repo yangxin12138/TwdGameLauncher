@@ -149,50 +149,48 @@ public class MainActivity extends AppCompatActivity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
-                Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (ll_settings.hasFocus()) {
-                    openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
-                    return true; // 设置
-                } else if (ll_game.hasFocus()) {
-                    Intent intent = new Intent(this,GamesAppActivity.class);
-                    startActivity(intent);
-                    return true; // 游戏
-                } else if (ll_other.hasFocus()) {
-                    Intent intent = new Intent(this,OtherAppActivity.class);
-                    startActivity(intent);
-                    return true; //other app
-                }else if (ll_music.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Music");
-                    return true; // 音乐
-                }else if (ll_image.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Picture");
-                    return true; // 图片
-                }else if (ll_video.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Video");
-                    return true; // 视频
-                }else if (ll_online.hasFocus()) {
-                    if (!isWifiConnected(this)) {
-                        openWifi();
-                        return true;
-                    }
-                    openAppByPkg("org.arcadelobby.app");
-                    return true; // 联机对抗
-                }else if (ll_download.hasFocus()) {
-                    if (!isWifiConnected(this)) {
-                        openWifi();
-                        return true;
-                    }
-                    openAppByPkg("org.downloadcenter.app");
-                    return true; // 下载中心
-                }
-
+                return handleFocusedItemAction();
         }
         return super.onKeyDown(keyCode, event);
     }
 
+    private boolean handleFocusedItemAction() {
+        if (ll_settings.hasFocus()) {
+            openApp("com.twd.gamesetting", "com.twd.gamesetting.MainActivity");
+            return true;
+        }  else if (ll_game.hasFocus()) {
+            Intent intent = new Intent(this,GamesAppActivity.class);
+            startActivity(intent);
+            return true; // 游戏
+        }  else if (ll_music.hasFocus()) {
+            launchMediaPlayer("all_storages", "Music");
+            return true;
+        } else if (ll_image.hasFocus()) {
+            launchMediaPlayer("all_storages", "Picture");
+            return true;
+        } else if (ll_video.hasFocus()) {
+            launchMediaPlayer("all_storages", "Video");
+            return true;
+        } else if (ll_other.hasFocus()) {
+            startActivity(new Intent(MainActivity.this, OtherAppActivity.class));
+            return true;
+        }else if (ll_online.hasFocus()) {
+            if (!isWifiConnected(this)) {
+                openWifi();
+                return true;
+            }
+            openAppByPkg("org.arcadelobby.app");
+            return true; // 联机对抗
+        }else if (ll_download.hasFocus()) {
+            if (!isWifiConnected(this)) {
+                openWifi();
+                return true;
+            }
+            openAppByPkg("org.downloadcenter.app");
+            return true; // 下载中心
+        }
+        return false;
+    }
     private void setFocusListener(View layout,TextView tv){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus){
@@ -203,6 +201,7 @@ public class MainActivity extends AppCompatActivity {
                 tv.setSelected(false);
             }
         });
+        layout.setOnClickListener(v -> handleFocusedItemAction());
     }
 
     private Runnable updateTimeRunnable = new Runnable() {

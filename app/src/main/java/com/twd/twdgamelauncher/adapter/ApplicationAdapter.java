@@ -25,11 +25,19 @@ public class ApplicationAdapter extends BaseAdapter {
 
     private Context context;
     private List<ResolveInfo> appList;
+    private int selectedPos = -1;
     public ApplicationAdapter(Context context, List<ResolveInfo> appList) {
         this.context = context;
         this.appList = appList;
     }
-
+    public void setSelectedPos(int pos) {
+        if (pos == selectedPos) return;
+        selectedPos = pos;
+        //notifyDataSetChanged();
+    }
+    public int getSelectedPos() {
+        return selectedPos;
+    }
     @Override
     public int getCount() {
         return appList.size();
@@ -84,6 +92,7 @@ public class ApplicationAdapter extends BaseAdapter {
                 e.printStackTrace();
             }
         }
+        convertView.setSelected(position == selectedPos);
         return convertView;
     }
 

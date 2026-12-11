@@ -19,6 +19,8 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.GridView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.twd.twdgamelauncher.adapter.ApplicationAdapter;
 
@@ -39,6 +41,8 @@ public class OtherAppActivity extends AppCompatActivity {
         add("com.twd.mytiktok"); //tiktok
         add("com.seefun.castscreen"); //castScreen
     }};
+    private int lastClickedPos = -1;
+    private int currentSelectedPos = -1;
 
     private PackageUiRefreshReceiver uiRefreshReceiver;
     private final List<ResolveInfo> showAppList = new ArrayList<>();
@@ -53,7 +57,19 @@ public class OtherAppActivity extends AppCompatActivity {
         gridView = findViewById(R.id.gridView);
         gridView.setAdapter(adapter);
         loadAppList();
+        gridView.setOnItemClickListener((parent, view, position, id) -> {
+            if (position >= showAppList.size()) return;
 
+            if (position != adapter.getSelectedPos()) {
+                // 第一次点击：只选中
+                adapter.setSelectedPos(position);
+                currentSelectedPos = position;
+            } else {
+                // 第二次点击同一项：打开
+                ResolveInfo app = showAppList.get(position);
+                openApp(app.activityInfo.packageName, app.activityInfo.name);
+            }
+        });
         gridView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -77,8 +93,55 @@ public class OtherAppActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) { }
         });
-    }
 
+        // 卸载按钮：
+        findViewById(R.id.btn_uninstall).setOnClickListener(v -> {
+            if (currentSelectedPos < 0 || currentSelectedPos >= showAppList.size()) {
+                Toast.makeText(this, "请先选择一个应用", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            uninstallSelected(currentSelectedPos);
+        });
+
+// 确认按钮：
+        findViewById(R.id.btn_confirm).setOnClickListener(v -> {
+            if (currentSelectedPos < 0 || currentSelectedPos >= showAppList.size()) {
+                Toast.makeText(this, "请先选择一个应用", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            ResolveInfo app = showAppList.get(currentSelectedPos);
+            openApp(app.activityInfo.packageName, app.activityInfo.name);
+        });
+
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+    }
+    private void uninstallSelected(int pos) {
+        if (pos < 0 || pos >= showAppList.size()) return;
+        ResolveInfo app = showAppList.get(pos);
+        PackageManager manager = getPackageManager();
+        String packageName = app.activityInfo.packageName;
+        try {
+            ApplicationInfo ai = manager.getApplicationInfo(packageName, 0);
+            String appName = (String) ai.loadLabel(manager);
+            Drawable appIcon = app.activityInfo.loadIcon(manager);
+            if (appName != null && appIcon != null) {
+                showUninstallDialog(packageName, appName, appIcon);
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+    private void openApp(String packageName, String className) {
+        try {
+            Intent intent = new Intent();
+            intent.setClassName(packageName, className);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "打开失败", Toast.LENGTH_SHORT).show();
+        }
+    }
     @Override
     protected void onStart() {
         super.onStart();

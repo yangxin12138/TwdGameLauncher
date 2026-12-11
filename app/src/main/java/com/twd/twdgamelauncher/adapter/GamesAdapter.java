@@ -17,12 +17,19 @@ import java.util.List;
 public class GamesAdapter extends BaseAdapter {
     private Context context;
     private List<ResolveInfo> appList;
-
+    private int selectedPos = -1;
     public GamesAdapter( Context context,List<ResolveInfo> appList) {
         this.appList = appList;
         this.context = context;
     }
-
+    public void setSelectedPos(int pos) {
+        if (pos == selectedPos) return;
+        selectedPos = pos;
+        //notifyDataSetChanged();
+    }
+    public int getSelectedPos() {
+        return selectedPos;
+    }
     @Override
     public int getCount() {
         return appList.size();
@@ -78,6 +85,7 @@ public class GamesAdapter extends BaseAdapter {
                 e.printStackTrace();
             }
         }
+        convertView.setSelected(position == selectedPos);
         return convertView;
     }
 
