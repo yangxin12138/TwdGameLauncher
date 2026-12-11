@@ -57,9 +57,9 @@ public class ApplicationAdapter extends BaseAdapter {
     public View getView(int position, View convertView, ViewGroup parent) {
         ResolveInfo app = appList.get(position);
         PackageManager manager = context.getPackageManager();
-        ViewHold viewHold = null;
-        if (convertView == null){
-            convertView = View.inflate(context,R.layout.index_item_layout,null);
+        ViewHold viewHold;
+        if (convertView == null) {
+            convertView = View.inflate(context, R.layout.index_item_layout, null);
             viewHold = new ViewHold();
             viewHold.tv_name = convertView.findViewById(R.id.appName);
             viewHold.iv_icon = convertView.findViewById(R.id.appIcon);
@@ -74,7 +74,9 @@ public class ApplicationAdapter extends BaseAdapter {
             String appName = (String) applicationInfo.loadLabel(manager);
             viewHold.tv_name.setText(appName);
             viewHold.iv_icon.setImageDrawable(app.activityInfo.loadIcon(manager));
-        }catch (PackageManager.NameNotFoundException e){e.printStackTrace();}
+        } catch (PackageManager.NameNotFoundException e) { e.printStackTrace(); }
+
+        // 只设置 selected 状态，背景交给 selector
         convertView.setSelected(position == selectedPos);
         return convertView;
     }
