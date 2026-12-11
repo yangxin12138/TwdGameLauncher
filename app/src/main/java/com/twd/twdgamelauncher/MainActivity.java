@@ -157,38 +157,37 @@ public class MainActivity extends AppCompatActivity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode){
             case KeyEvent.KEYCODE_BUTTON_A:
-                Log.d(TAG, "onKeyDown: onKeyDown-------------buttonA ");
-                if (ll_settings.hasFocus()) {
-                    openApp("com.twd.gamesetting","com.twd.gamesetting.MainActivity");
-                    return true; // 设置
-                } else if (ll_game.hasFocus()) {
-                    openApp("com.xugame.gameconsoleMenu","com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
-                    return true; // 本地游戏
-                } else if (ll_youtube.hasFocus()) {
-                    openApp("com.google.android.youtube.tv","com.google.android.apps.youtube.tv.activity.MainActivity");
-                    return true; // youtube
-                }else if (ll_music.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Music");
-                    return true; // 音乐
-                }else if (ll_image.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Picture");
-                    return true; // 图片
-                }
-                else if (ll_video.hasFocus()) {
-                    //openApp();
-                    launchMediaPlayer("all_storages","Video");
-                    return true; // 视频
-                }else if (ll_myapp.hasFocus()) {
-                    Intent intent = new Intent(this, MyApplicationActivity.class);
-                    startActivity(intent);
-                    return true; // 视频
-                }
+                return handleFocusedItemAction();
         }
         return super.onKeyDown(keyCode, event);
     }
-
+    private boolean handleFocusedItemAction() {
+        if (ll_settings.hasFocus()) {
+            openApp("com.twd.gamesetting", "com.twd.gamesetting.MainActivity");
+            return true;
+        } else if (ll_game.hasFocus()) {
+            openApp("com.xugame.gameconsoleMenu",
+                    "com.xugame.gameconsole.activity.home.NewLocalGameScanActivity");
+            return true;
+        } else if (ll_youtube.hasFocus()) {
+            openApp("com.google.android.youtube.tv",
+                    "com.google.android.apps.youtube.tv.activity.MainActivity");
+            return true;
+        } else if (ll_music.hasFocus()) {
+            launchMediaPlayer("all_storages", "Music");
+            return true;
+        } else if (ll_image.hasFocus()) {
+            launchMediaPlayer("all_storages", "Picture");
+            return true;
+        } else if (ll_video.hasFocus()) {
+            launchMediaPlayer("all_storages", "Video");
+            return true;
+        } else if (ll_myapp.hasFocus()) {
+            startActivity(new Intent(MainActivity.this, MyApplicationActivity.class));
+            return true;
+        }
+        return false;
+    }
 
     private void setFocusListener(View layout, ImageView iv,TextView tv, int normalRes, int focusRes){
         layout.setOnFocusChangeListener((v, hasFocus) -> {
@@ -202,6 +201,7 @@ public class MainActivity extends AppCompatActivity {
                 tv.setSelected(false);
             }
         });
+        layout.setOnClickListener(v -> handleFocusedItemAction());
     }
 
     private Runnable updateTimeRunnable = new Runnable() {

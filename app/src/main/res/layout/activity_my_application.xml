@@ -40,45 +40,75 @@
         android:gravity="end|center_vertical"
         android:orientation="horizontal">
 
-        <ImageView
-            android:layout_width="@dimen/bottom_iv_width"
-            android:layout_height="@dimen/bottom_iv_width"
-            android:src="@drawable/tip_x"/>
-
-        <TextView
+        <!-- 卸载 -->
+        <LinearLayout
+            android:id="@+id/btn_uninstall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/bt_uninstall"
-            android:layout_marginStart="@dimen/bottom_tv_marginStart"
-            android:textColor="@color/white"
-            android:textSize="@dimen/bottom_tv_size"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp">
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:src="@drawable/tip_x"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_uninstall"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size"/>
+        </LinearLayout>
 
-        <ImageView
-            android:layout_width="@dimen/bottom_iv_width"
-            android:layout_height="@dimen/bottom_iv_width"
-            android:layout_marginStart="@dimen/bottom_iv_marginStart"
-            android:src="@drawable/tip_ok"/>
-
-        <TextView
+        <!-- 确认 -->
+        <LinearLayout
+            android:id="@+id/btn_confirm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/bt_ok"
-            android:layout_marginStart="@dimen/bottom_tv_marginStart"
-            android:textColor="@color/white"
-            android:textSize="@dimen/bottom_tv_size"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:layout_marginStart="@dimen/bottom_iv_marginStart">
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:src="@drawable/tip_ok"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_ok"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size"/>
+        </LinearLayout>
 
-        <ImageView
-            android:layout_width="@dimen/bottom_iv_width"
-            android:layout_height="@dimen/bottom_iv_width"
-            android:layout_marginStart="@dimen/bottom_iv_marginStart"
-            android:src="@drawable/tip_back"/>
-
-        <TextView
+        <!-- 返回 -->
+        <LinearLayout
+            android:id="@+id/btn_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/bt_back"
-            android:layout_marginStart="@dimen/bottom_tv_marginStart"
-            android:textColor="@color/white"
-            android:textSize="@dimen/bottom_tv_size" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:layout_marginStart="@dimen/bottom_iv_marginStart">
+            <ImageView
+                android:layout_width="@dimen/bottom_iv_width"
+                android:layout_height="@dimen/bottom_iv_width"
+                android:src="@drawable/tip_back"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/bt_back"
+                android:layout_marginStart="@dimen/bottom_tv_marginStart"
+                android:textColor="@color/white"
+                android:textSize="@dimen/bottom_tv_size"/>
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>
