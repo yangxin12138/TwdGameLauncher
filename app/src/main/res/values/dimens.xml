@@ -15,6 +15,7 @@
     <dimen name="content_paddingStart">20dp</dimen>
     <dimen name="content_paddingEnd">20dp</dimen>
     <dimen name="content_fl_width">240dp</dimen>
+    <dimen name="content_fl_width_top">180dp</dimen>
     <dimen name="content_fl_height">190dp</dimen>
     <dimen name="content_fl_marginStart">45dp</dimen>
     <dimen name="content_fl_marginTop">50dp</dimen>

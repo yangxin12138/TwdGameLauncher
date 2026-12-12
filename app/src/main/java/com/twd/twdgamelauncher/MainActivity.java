@@ -47,8 +47,9 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
     FrameLayout fl_music;
     FrameLayout fl_image;
     FrameLayout fl_video;
+    FrameLayout fl_tiktok;
 
-    private FrameLayout fl_border_game, fl_border_youtube, fl_border_settings,fl_border_music,fl_border_image,fl_border_video;
+    private FrameLayout fl_border_game, fl_border_youtube, fl_border_settings, fl_border_music, fl_border_image, fl_border_video, fl_border_tiktok;
     private ImageView ivSdCard, ivWifi, ivBattery,ivCharging;
     private TextView tvBattery;
     private SystemStatusManager statusManager;
@@ -69,6 +70,7 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
         fl_music = findViewById(R.id.fl_music);
         fl_image = findViewById(R.id.fl_image);
         fl_video = findViewById(R.id.fl_video);
+        fl_tiktok = findViewById(R.id.fl_tiktok);
 
         fl_border_game = findViewById(R.id.fl_border_game);
         fl_border_youtube = findViewById(R.id.fl_border_youtube);
@@ -76,6 +78,7 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
         fl_border_music = findViewById(R.id.fl_border_music);
         fl_border_image = findViewById(R.id.fl_border_image);
         fl_border_video = findViewById(R.id.fl_border_video);
+        fl_border_tiktok = findViewById(R.id.fl_border_tiktok);
 
 
         // 统一绑定焦点监听
@@ -85,6 +88,7 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
         fl_music.setFocusableInTouchMode(true); fl_music.setOnFocusChangeListener(this::onFocusChange);
         fl_image.setFocusableInTouchMode(true); fl_image.setOnFocusChangeListener(this::onFocusChange);
         fl_video.setFocusableInTouchMode(true); fl_video.setOnFocusChangeListener(this::onFocusChange);
+        fl_tiktok.setFocusableInTouchMode(true);fl_tiktok.setOnFocusChangeListener(this::onFocusChange);
 
         tv_time = findViewById(R.id.tv_time);
         fl_game.requestFocus();
@@ -155,6 +159,9 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 }else if (fl_video.hasFocus()) {
                     launchMediaPlayer("all_storages","Video");
                     return true; // youtube
+                }else if (fl_tiktok.hasFocus()) {
+                    openApp("com.zhiliaoapp.musically.go","com.ss.android.ugc.aweme.main.homepage.MainActivity");
+                    return true; // tiktok
                 }
         }
         return super.onKeyDown(keyCode, event);
@@ -252,6 +259,8 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 fl_border_image.setBackgroundResource(R.drawable.border_white);
             }else if (view.getId() == R.id.fl_video) {
                 fl_border_video.setBackgroundResource(R.drawable.border_white);
+            }else if (view.getId() == R.id.fl_tiktok) {
+                fl_border_tiktok.setBackgroundResource(R.drawable.border_white);
             }
         }else {
             view.animate().scaleX(1f).scaleY(1f).setDuration(180).start();
@@ -267,6 +276,8 @@ public class MainActivity extends AppCompatActivity implements View.OnFocusChang
                 fl_border_image.setBackground(null);
             }else if (view.getId() == R.id.fl_video) {
                 fl_border_video.setBackground(null);
+            }else if (view.getId() == R.id.fl_tiktok) {
+                fl_border_tiktok.setBackground(null);
             }
 
         }
