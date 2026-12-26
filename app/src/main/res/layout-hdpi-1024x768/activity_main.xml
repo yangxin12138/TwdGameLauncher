@@ -384,7 +384,7 @@
             android:layout_width="@dimen/content_second_ll_width"
             android:layout_height="@dimen/content_ll_height"
             android:layout_marginStart="@dimen/content_ll_marginStart_inside_second"
-            android:layout_marginTop="@dimen/content_ll_marginTop"
+            android:layout_marginTop="@dimen/content_ll_second_marginTop"
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
